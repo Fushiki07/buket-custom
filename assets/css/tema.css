@@ -1,0 +1,455 @@
+/* ==========================================================================
+   TEMA CSS: Software Pemesanan Buket Custom
+   Berdasarkan panduan palet warna docs/DESIGN.md
+   ========================================================================== */
+
+:root {
+    /* Palet Warna Resmi */
+    --warna-latar: #FFF7E6;       /* Vanilla Cream: latar halaman */
+    --warna-aksen: #F7C8D3;       /* Blush Petal: aksen lembut, hover, pita */
+    --warna-utama: #B46A72;       /* Rosewood: header publik, footer, tombol utama */
+    --warna-pendukung: #A8B58A;   /* Sage Leaf: tombol sekunder, status positif */
+    --warna-dingin: #A9B7C6;      /* Misty Sky: garis batas, elemen netral */
+    --warna-teks: #2D3A47;        /* Midnight Lagoon: teks utama & judul */
+    --warna-putih: #FFFFFF;       /* Putih netral untuk kartu & teks di atas warna gelap */
+
+    /* Warna Panel Admin */
+    --warna-admin-latar: #F4F6F8;
+    --warna-admin-bar: #2D3A47;
+    --warna-admin-teks: #FFFFFF;
+
+    /* Tipografi: Serif untuk judul dengan cadangan font sistem (Georgia, Times New Roman) */
+    --font-judul: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-isi: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+    /* Sudut Membulat (Border Radius) */
+    --radius-kartu: 16px;
+    --radius-tombol: 12px;
+    --radius-input: 10px;
+    --radius-kecil: 6px;
+
+    /* Bayangan Halus */
+    --bayangan-tipis: 0 2px 8px rgba(45, 58, 71, 0.06);
+    --bayangan-kartu: 0 4px 16px rgba(45, 58, 71, 0.08);
+    --bayangan-tegas: 0 8px 24px rgba(45, 58, 71, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Reset & Gaya Dasar (Mobile-First)
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--warna-latar);
+    color: var(--warna-teks);
+    font-family: var(--font-isi);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Tipografi */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-judul);
+    color: var(--warna-teks);
+    line-height: 1.3;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+h1 {
+    font-size: 1.6rem;
+}
+
+h2 {
+    font-size: 1.3rem;
+}
+
+@media (min-width: 640px) {
+    h1 {
+        font-size: 2.1rem;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Wadah Isi (Container) */
+.wadah {
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Pita Pengumuman (Announcement Bar)
+   -------------------------------------------------------------------------- */
+.pita-pengumuman {
+    background-color: var(--warna-aksen);
+    color: var(--warna-teks);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 8px 12px;
+    letter-spacing: 0.1px;
+    line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Header Publik
+   -------------------------------------------------------------------------- */
+.header-publik {
+    background-color: var(--warna-putih);
+    border-bottom: 1px solid rgba(169, 183, 198, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    box-shadow: var(--bayangan-tipis);
+}
+
+.header-publik-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    gap: 8px;
+    position: relative;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.logo-teks {
+    font-family: var(--font-judul);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--warna-utama);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .logo-teks {
+        font-size: 1.55rem;
+    }
+    .header-publik-bar {
+        padding: 14px 0;
+    }
+}
+
+/* Navigasi Publik */
+.nav-publik {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--warna-teks);
+    border-radius: var(--radius-tombol);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: var(--warna-aksen);
+    color: var(--warna-utama);
+}
+
+.nav-link.aktif {
+    background-color: var(--warna-aksen);
+    color: var(--warna-utama);
+    font-weight: 600;
+}
+
+/* Tombol Menu Mobile */
+.tombol-menu-ponsel {
+    display: none;
+    background: none;
+    border: 1px solid var(--warna-dingin);
+    color: var(--warna-teks);
+    padding: 6px 10px;
+    border-radius: var(--radius-kecil);
+    font-size: 1.2rem;
+    cursor: pointer;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.tombol-menu-ponsel:focus {
+    outline: 2px solid var(--warna-utama);
+}
+
+/* Responsif Menu Header Pada Layar Ponsel (<= 768px) */
+@media (max-width: 768px) {
+    .tombol-menu-ponsel {
+        display: block;
+    }
+
+    .nav-publik {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--warna-putih);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 16px 16px;
+        box-shadow: var(--bayangan-tegas);
+        border-bottom: 1px solid var(--warna-dingin);
+        gap: 6px;
+    }
+
+    .nav-publik.terbuka {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: var(--radius-kecil);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Komponen Tombol (Buttons)
+   -------------------------------------------------------------------------- */
+.tombol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: var(--radius-tombol);
+    border: 2px solid transparent;
+    cursor: pointer;
+    min-height: 44px; /* Ramah sentuhan jari */
+    transition: background-color 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+    text-align: center;
+}
+
+.tombol:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--bayangan-tipis);
+}
+
+.tombol:active {
+    transform: translateY(0);
+}
+
+/* Tombol Utama: Rosewood (#B46A72) dengan teks putih */
+.tombol-utama {
+    background-color: var(--warna-utama);
+    color: var(--warna-putih);
+}
+
+.tombol-utama:hover {
+    background-color: #9f5b62;
+    color: var(--warna-putih);
+}
+
+/* Tombol Sekunder: Sage Leaf (#A8B58A) dengan teks putih */
+.tombol-sekunder {
+    background-color: var(--warna-pendukung);
+    color: var(--warna-putih);
+}
+
+.tombol-sekunder:hover {
+    background-color: #929e76;
+    color: var(--warna-putih);
+}
+
+/* Tombol Garis (Outline) */
+.tombol-garis {
+    background-color: transparent;
+    border-color: var(--warna-utama);
+    color: var(--warna-utama);
+}
+
+.tombol-garis:hover {
+    background-color: var(--warna-aksen);
+    color: var(--warna-utama);
+}
+
+/* --------------------------------------------------------------------------
+   Komponen Kartu & Wadah Konten
+   -------------------------------------------------------------------------- */
+.kartu {
+    background-color: var(--warna-putih);
+    border-radius: var(--radius-kartu);
+    padding: 16px;
+    box-shadow: var(--bayangan-kartu);
+    border: 1px solid rgba(169, 183, 198, 0.3);
+}
+
+@media (min-width: 640px) {
+    .kartu {
+        padding: 24px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Footer Publik
+   -------------------------------------------------------------------------- */
+.footer-publik {
+    background-color: var(--warna-utama);
+    color: var(--warna-putih);
+    margin-top: 48px;
+    padding: 40px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+@media (min-width: 680px) {
+    .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 32px;
+    }
+}
+
+.footer-kolom h3,
+.footer-kolom h4 {
+    color: var(--warna-putih);
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.footer-kolom p,
+.footer-kolom li {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.footer-kolom ul {
+    list-style: none;
+}
+
+.footer-kolom ul li {
+    margin-bottom: 8px;
+}
+
+.footer-bawah {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   Header & Footer Khusus Admin
+   -------------------------------------------------------------------------- */
+.header-admin {
+    background-color: var(--warna-admin-bar);
+    color: var(--warna-admin-teks);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.header-admin-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+}
+
+.admin-brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--warna-putih);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-badge {
+    font-size: 0.75rem;
+    background-color: var(--warna-aksen);
+    color: var(--warna-teks);
+    padding: 2px 8px;
+    border-radius: var(--radius-kecil);
+    font-weight: 600;
+}
+
+.nav-admin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-admin-link {
+    color: var(--warna-putih);
+    padding: 8px 14px;
+    border-radius: var(--radius-kecil);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.nav-admin-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-admin-link.keluar {
+    background-color: var(--warna-utama);
+}
+
+.nav-admin-link.keluar:hover {
+    background-color: #9f5b62;
+}
+
+.footer-admin {
+    background-color: #222C36;
+    color: var(--warna-dingin);
+    padding: 16px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    margin-top: auto;
+}

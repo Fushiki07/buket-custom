@@ -16,8 +16,8 @@ Aplikasi web (PHP + MySQL). Data usaha bersifat simulasi.
 6. Buka http://buket-custom.test atau http://localhost/buket-custom/public/ .
 
 ## Struktur
-config/ koneksi | database/ SQL dan skrip | public/ halaman pelanggan | admin/ halaman admin
-assets/ css, js, gambar | docs/ SRS, desain, basis data, rencana | .agents/ aturan dan workflow agen
+config/ koneksi & konfigurasi toko | database/ SQL dan skrip | public/ halaman pelanggan | admin/ halaman admin
+includes/ potongan header & footer (publik & admin) | assets/ css, js, gambar | docs/ SRS, desain, basis data, rencana | .agents/ aturan dan workflow agen
 
 ## Data uji
 Hanya data dummy. Jangan memasukkan data pribadi nyata.
