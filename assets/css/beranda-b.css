@@ -1,0 +1,449 @@
+/* ==========================================================================
+   DESAIN B (REVISI): Hangat, Ekspresif, & Minimalis
+   Gabungan estetika Desain B (judul dua warna, pembatas gelombang, kategori lingkaran)
+   dengan keteraturan grid katalog Desain A (3 kolom desktop / 2 kolom mobile).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Pita Pengumuman Bergelombang
+   -------------------------------------------------------------------------- */
+.pita-pengumuman-b {
+    background-color: var(--warna-aksen);
+    color: var(--warna-teks);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 8px 12px 2px;
+    position: relative;
+    letter-spacing: 0.1px;
+}
+
+.gelombang-pita-svg {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin-bottom: -1px;
+}
+
+.logo-area-b {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-subteks {
+    font-size: 0.72rem;
+    color: #6c7885;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: -3px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Ekspresif Minimalis (Judul Dua Warna & Bingkai Lengkung)
+   -------------------------------------------------------------------------- */
+.hero-b {
+    padding: 32px 0 24px;
+    position: relative;
+}
+
+.hero-b-wadah {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+}
+
+@media (min-width: 800px) {
+    .hero-b {
+        padding: 48px 0 32px;
+    }
+    .hero-b-wadah {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+    }
+    .hero-b-teks {
+        flex: 1.2;
+        max-width: 580px;
+    }
+    .hero-b-visual {
+        flex: 0.9;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* Judul Dua Warna */
+.hero-b-judul {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    margin-bottom: 14px;
+}
+
+@media (min-width: 640px) {
+    .hero-b-judul {
+        font-size: 2.5rem;
+    }
+}
+
+.warna-rosewood {
+    color: var(--warna-utama);
+}
+
+.warna-sage {
+    color: #7b8e5c;
+    font-style: italic;
+}
+
+.hero-b-deskripsi {
+    font-size: 0.95rem;
+    color: #4f5b68;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+/* Bingkai Visual Lengkung Kubah */
+.bingkai-lengkung-b {
+    width: 230px;
+    height: 290px;
+    border-radius: 115px 115px 20px 20px;
+    background: linear-gradient(145deg, #FFF0E1 0%, #FAD9E2 50%, #E2EBF2 100%);
+    border: 3px solid var(--warna-putih);
+    box-shadow: 0 8px 24px rgba(180, 106, 114, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .bingkai-lengkung-b {
+        width: 260px;
+        height: 320px;
+        border-radius: 130px 130px 24px 24px;
+    }
+}
+
+.ikon-botani-b {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.bingkai-lengkung-teks {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--warna-teks);
+    line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Pemisah Seksi Gelombang Halus
+   -------------------------------------------------------------------------- */
+.pemisah-gelombang {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.pemisah-gelombang svg {
+    display: block;
+    width: 100%;
+    height: 26px;
+}
+
+@media (min-width: 640px) {
+    .pemisah-gelombang svg {
+        height: 38px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Kategori Lingkaran (Pola Referensi-2)
+   -------------------------------------------------------------------------- */
+.seksi-kategori-b {
+    padding: 28px 0 20px;
+    text-align: center;
+}
+
+.judul-seksi-b {
+    font-size: 1.55rem;
+    color: var(--warna-teks);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+.subjudul-seksi-b {
+    font-size: 0.9rem;
+    color: #5c6875;
+    margin-bottom: 24px;
+}
+
+.wadah-kategori-bulat {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.item-kategori-bulat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 92px;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+@media (min-width: 500px) {
+    .item-kategori-bulat {
+        width: 105px;
+        gap: 10px;
+    }
+}
+
+.item-kategori-bulat:hover {
+    transform: translateY(-3px);
+}
+
+.lingkaran-ikon-b {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background-color: var(--warna-aksen);
+    border: 2px solid var(--warna-putih);
+    box-shadow: 0 4px 12px rgba(45, 58, 71, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--warna-utama);
+}
+
+@media (min-width: 500px) {
+    .lingkaran-ikon-b {
+        width: 86px;
+        height: 86px;
+    }
+}
+
+.label-kategori-bulat {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--warna-teks);
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   Grid Katalog Produk Pilihan (Revisi: Mirip Desain A, Bergaya B)
+   3 Kolom Desktop / 2 Kolom Mobile
+   -------------------------------------------------------------------------- */
+.seksi-katalog-b {
+    padding: 32px 0 28px;
+    background-color: rgba(247, 200, 211, 0.16);
+}
+
+.grid-produk-b {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+    margin-bottom: 28px;
+}
+
+@media (min-width: 768px) {
+    .grid-produk-b {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+.kartu-produk-b {
+    background-color: var(--warna-putih);
+    border-radius: 24px 24px 16px 16px;
+    overflow: hidden;
+    box-shadow: var(--bayangan-kartu);
+    border: 1px solid rgba(169, 183, 198, 0.28);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kartu-produk-b:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--bayangan-tegas);
+}
+
+/* Bingkai Gambar Bersudut Lengkung */
+.bingkai-produk-b {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #FFF4EC 0%, #FEE5ED 50%, #E8EEF5 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border-bottom: 1px solid rgba(169, 183, 198, 0.2);
+}
+
+.kartu-produk-b-isi {
+    padding: 12px 10px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.produk-b-nama {
+    font-size: 1.02rem;
+    font-family: var(--font-judul);
+    color: var(--warna-teks);
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.produk-b-harga {
+    font-size: 0.86rem;
+    font-style: italic;
+    color: var(--warna-utama);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.produk-b-aksi {
+    margin-top: auto;
+}
+
+.seksi-katalog-b-aksi {
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Cara Pesan (4 Langkah Minimalis & Lembut)
+   -------------------------------------------------------------------------- */
+.seksi-langkah-b {
+    padding: 38px 0 28px;
+}
+
+.grid-langkah-b {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+@media (min-width: 580px) {
+    .grid-langkah-b {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .grid-langkah-b {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.kartu-langkah-b {
+    background-color: var(--warna-putih);
+    border-radius: var(--radius-kartu);
+    padding: 20px 16px;
+    box-shadow: var(--bayangan-tipis);
+    border: 1px solid rgba(169, 183, 198, 0.25);
+    text-align: center;
+}
+
+.ikon-langkah-b {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--warna-aksen);
+    color: var(--warna-utama);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.kartu-langkah-b h3 {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+}
+
+.kartu-langkah-b p {
+    font-size: 0.85rem;
+    color: #556270;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Info Pemesanan Simulasi (SRS AB-01 s.d AB-04)
+   -------------------------------------------------------------------------- */
+.seksi-info-b {
+    padding: 10px 0 24px;
+}
+
+.kartu-info-b {
+    background-color: var(--warna-putih);
+    border-radius: var(--radius-kartu);
+    padding: 20px;
+    border: 1px solid rgba(169, 183, 198, 0.3);
+    box-shadow: var(--bayangan-tipis);
+}
+
+.kartu-info-b h3 {
+    font-size: 1.15rem;
+    color: var(--warna-teks);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.kartu-info-b ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    font-size: 0.88rem;
+    color: #4b5866;
+    line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   Ajakan Cek Status Pesanan (Minimalis & Elegan)
+   -------------------------------------------------------------------------- */
+.seksi-lacak-b {
+    padding: 10px 0 40px;
+}
+
+.kartu-lacak-b {
+    background-color: var(--warna-utama);
+    color: var(--warna-putih);
+    border-radius: var(--radius-kartu);
+    padding: 28px 20px;
+    box-shadow: var(--bayangan-kartu);
+    text-align: center;
+}
+
+.kartu-lacak-b h2 {
+    color: var(--warna-putih);
+    font-size: 1.45rem;
+    margin-bottom: 8px;
+}
+
+.kartu-lacak-b p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.9rem;
+    max-width: 560px;
+    margin: 0 auto 18px;
+}
