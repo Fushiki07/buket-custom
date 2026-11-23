@@ -2,11 +2,15 @@
 /**
  * Header Admin (Dapat Dipakai Ulang)
  * Bagian pembuka HTML dan bilah navigasi khusus panel pengelola (admin).
- * 
+ *
  * Penggunaan di halaman admin:
  *   $akar = '../'; // Jalur relatif ke direktori utama proyek
  *   $judul_halaman = 'Daftar Pesanan';
+ *   require_once __DIR__ . '/../includes/auth_admin.php'; // wajib sebelum header
  *   require_once __DIR__ . '/../includes/header_admin.php';
+ *
+ * Catatan: auth_admin.php sudah menjalankan session_start(). Jangan panggil
+ * session_start() lagi di halaman admin yang menggunakan header ini.
  */
 
 // Pastikan variabel akar tersedia
@@ -16,8 +20,17 @@ if (!isset($akar)) {
 
 // Ambil konfigurasi toko
 $konfig_toko = require __DIR__ . '/../config/toko.php';
-$nama_toko = $konfig_toko['nama_toko'] ?? 'Buket Impian';
-$judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - Admin ' . $nama_toko : 'Admin ' . $nama_toko;
+$nama_toko   = $konfig_toko['nama_toko'] ?? 'Buket Impian';
+$judul_tampil = isset($judul_halaman)
+    ? $judul_halaman . ' - Admin ' . $nama_toko
+    : 'Admin ' . $nama_toko;
+
+// Buat token CSRF untuk formulir logout jika belum ada.
+// Token ini dipakai oleh formulir Keluar di bawah.
+if (empty($_SESSION['csrf_token_logout'])) {
+    $_SESSION['csrf_token_logout'] = bin2hex(random_bytes(32));
+}
+$csrf_token_logout = $_SESSION['csrf_token_logout'];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -48,7 +61,22 @@ $judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - Admin ' . $nama_tok
             <!-- Menu Admin (Hanya Pesanan dan Keluar Sesuai Arahan) -->
             <nav class="nav-admin" aria-label="Navigasi Pengelola">
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>admin/pesanan.php" class="nav-admin-link <?= (isset($menu_aktif) && $menu_aktif === 'pesanan') ? 'aktif' : '' ?>">Pesanan</a>
-                <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>admin/logout.php" class="nav-admin-link keluar">Keluar</a>
+                <!--
+                    Tombol Keluar menggunakan formulir POST + token CSRF,
+                    bukan link biasa. Tujuannya: mencegah situs lain memaksa
+                    admin keluar hanya dengan menyematkan URL logout di
+                    halaman mereka (serangan CSRF logout).
+                -->
+                <form method="POST"
+                      action="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>admin/logout.php"
+                      style="display:inline;">
+                    <input type="hidden" name="csrf_token_logout"
+                           value="<?= htmlspecialchars($csrf_token_logout, ENT_QUOTES, 'UTF-8') ?>">
+                    <button type="submit" class="nav-admin-link keluar"
+                            style="background:none;border:none;cursor:pointer;font:inherit;">
+                        Keluar
+                    </button>
+                </form>
             </nav>
         </div>
     </header>
