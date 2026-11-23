@@ -5,7 +5,7 @@ Ubah kolom Status saat fitur benar-benar selesai DAN sudah diuji manual. Jangan 
 ## Urutan pengerjaan yang disarankan
 | Urut | KF | Fitur | Status | Bukti (screenshot/commit) |
 |---|---|---|---|---|
-| 0 | - | Tema CSS, kerangka halaman (header, footer), koneksi basis data | belum | |
+| 0 | - | Tema CSS, kerangka halaman (header, footer), koneksi basis data | selesai | Commit baeb3b6 |
 | 1 | KF-09 | Login admin, sesi, proteksi halaman admin | belum | |
 | 2 | KF-01 | Katalog pelanggan | belum | |
 | 3 | KF-02, 03, 04 | Formulir pesan dan validasi | belum | |
