@@ -228,26 +228,33 @@ require_once __DIR__ . '/../includes/header_publik.php';
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding-bottom: 16px;
-        border-bottom: 1px solid var(--warna-dingin);
+        padding-bottom: 18px;
+        border-bottom: 2px dashed rgba(180, 106, 114, 0.3);
         margin-bottom: 18px;
     }
 
     .label-nomor-kecil {
         display: block;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.08em;
         color: var(--warna-teks);
         opacity: 0.72;
-        margin-bottom: 2px;
+        margin-bottom: 4px;
     }
 
     .nilai-nomor-pesanan {
+        display: inline-block;
         font-family: var(--font-judul);
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         font-weight: 700;
-        color: var(--warna-teks);
+        color: var(--warna-utama);
+        background: linear-gradient(145deg, rgba(247, 200, 211, 0.28) 0%, var(--warna-latar) 100%);
+        border: 1px solid rgba(180, 106, 114, 0.38);
+        border-radius: var(--radius-input);
+        padding: 5px 12px;
+        letter-spacing: 0.03em;
+        font-variant-numeric: tabular-nums;
         word-break: break-word;
     }
 
@@ -261,23 +268,27 @@ require_once __DIR__ . '/../includes/header_publik.php';
     }
 
     .badge-menunggu {
-        background-color: var(--warna-aksen);
-        color: var(--warna-teks);
+        background-color: rgba(247, 200, 211, 0.45);
+        color: #7A3B42;
+        border: 1px solid rgba(180, 106, 114, 0.35);
     }
 
     .badge-info {
-        background-color: var(--warna-dingin);
+        background-color: rgba(169, 183, 198, 0.32);
         color: var(--warna-teks);
+        border: 1px solid rgba(169, 183, 198, 0.55);
     }
 
     .badge-sukses {
-        background-color: var(--warna-pendukung);
-        color: var(--warna-putih);
+        background-color: rgba(168, 181, 138, 0.28);
+        color: #3F4D2A;
+        border: 1px solid rgba(168, 181, 138, 0.55);
     }
 
     .badge-batal {
-        background-color: var(--warna-utama);
-        color: var(--warna-putih);
+        background-color: rgba(180, 106, 114, 0.18);
+        color: #8B424A;
+        border: 1px solid rgba(180, 106, 114, 0.4);
     }
 
     .info-pesanan-grid {
@@ -311,6 +322,7 @@ require_once __DIR__ . '/../includes/header_publik.php';
         font-size: 0.96rem;
         font-weight: 600;
         color: var(--warna-teks);
+        font-variant-numeric: tabular-nums;
         word-break: break-word;
     }
 
@@ -354,6 +366,7 @@ require_once __DIR__ . '/../includes/header_publik.php';
     .jumlah-komponen {
         font-weight: 600;
         color: var(--warna-utama);
+        font-variant-numeric: tabular-nums;
         white-space: nowrap;
     }
 </style>
@@ -362,6 +375,7 @@ require_once __DIR__ . '/../includes/header_publik.php';
     <div class="wadah">
         <div class="wadah-status">
             <div class="kepala-halaman-status">
+                <span class="label-editorial">Pelacakan Pesanan</span>
                 <h1>Cek Status Pesanan</h1>
                 <p>Masukkan nomor pesanan dan 4 digit terakhir nomor HP yang Anda gunakan saat memesan.</p>
             </div>

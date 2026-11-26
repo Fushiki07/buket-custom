@@ -47,7 +47,7 @@ $csrf_token_logout = $_SESSION['csrf_token_logout'];
     <!-- Gaya Utama Proyek -->
     <link rel="stylesheet" href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>assets/css/tema.css">
 </head>
-<body style="background-color: var(--warna-admin-latar);">
+<body class="halaman-admin" style="background-color: var(--warna-admin-latar);">
 
     <!-- Header Panel Admin -->
     <header class="header-admin">

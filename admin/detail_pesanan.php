@@ -269,7 +269,7 @@ require_once __DIR__ . '/../includes/header_admin.php';
         gap: 10px;
         padding-bottom: 14px;
         margin-bottom: 16px;
-        border-bottom: 1px solid var(--warna-dingin);
+        border-bottom: 1px solid rgba(169, 183, 198, 0.45);
     }
 
     .judul-seksi-detail {
@@ -289,23 +289,27 @@ require_once __DIR__ . '/../includes/header_admin.php';
     }
 
     .badge-menunggu {
-        background-color: var(--warna-aksen);
-        color: var(--warna-teks);
+        background-color: rgba(247, 200, 211, 0.45);
+        color: #7A3B42;
+        border: 1px solid rgba(180, 106, 114, 0.35);
     }
 
     .badge-info {
-        background-color: var(--warna-dingin);
+        background-color: rgba(169, 183, 198, 0.32);
         color: var(--warna-teks);
+        border: 1px solid rgba(169, 183, 198, 0.55);
     }
 
     .badge-sukses {
-        background-color: var(--warna-pendukung);
-        color: var(--warna-putih);
+        background-color: rgba(168, 181, 138, 0.28);
+        color: #3F4D2A;
+        border: 1px solid rgba(168, 181, 138, 0.55);
     }
 
     .badge-batal {
-        background-color: var(--warna-utama);
-        color: var(--warna-putih);
+        background-color: rgba(180, 106, 114, 0.18);
+        color: #8B424A;
+        border: 1px solid rgba(180, 106, 114, 0.4);
     }
 
     .grid-info-detail {
@@ -342,12 +346,13 @@ require_once __DIR__ . '/../includes/header_admin.php';
         font-size: 0.93rem;
         font-weight: 600;
         color: var(--warna-teks);
+        font-variant-numeric: tabular-nums;
         word-break: break-word;
     }
 
     .daftar-rincian-komponen {
         list-style: none;
-        border: 1px solid var(--warna-dingin);
+        border: 1px solid rgba(169, 183, 198, 0.45);
         border-radius: var(--radius-input);
         overflow: hidden;
     }
@@ -359,7 +364,8 @@ require_once __DIR__ . '/../includes/header_admin.php';
         gap: 10px;
         padding: 10px 12px;
         font-size: 0.9rem;
-        border-bottom: 1px solid var(--warna-dingin);
+        border-bottom: 1px solid rgba(169, 183, 198, 0.4);
+        font-variant-numeric: tabular-nums;
     }
 
     .daftar-rincian-komponen li:last-child {
@@ -373,7 +379,8 @@ require_once __DIR__ . '/../includes/header_admin.php';
         gap: 10px;
         padding: 8px 0;
         font-size: 0.92rem;
-        border-bottom: 1px dashed var(--warna-dingin);
+        border-bottom: 1px dashed rgba(169, 183, 198, 0.55);
+        font-variant-numeric: tabular-nums;
     }
 
     .baris-bayar.sorot-total {

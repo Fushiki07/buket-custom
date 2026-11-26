@@ -368,16 +368,25 @@ require_once __DIR__ . '/../includes/header_publik.php';
         align-items: flex-start;
         gap: 10px;
         padding: 12px;
-        border: 1.5px solid var(--warna-dingin);
+        border: 1.5px solid rgba(169, 183, 198, 0.65);
         border-radius: var(--radius-input);
         background-color: var(--warna-putih);
         cursor: pointer;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
+        transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
     }
 
     .pilihan-kartu:hover {
         border-color: var(--warna-utama);
-        background-color: var(--warna-latar);
+        background-color: rgba(255, 247, 230, 0.75);
+        transform: translateY(-2px);
+        box-shadow: var(--bayangan-tipis);
+    }
+
+    .pilihan-kartu:has(input:checked),
+    .pilihan-kartu.terpilih {
+        border-color: var(--warna-utama);
+        background-color: rgba(247, 200, 211, 0.24);
+        box-shadow: 0 8px 20px -10px rgba(180, 106, 114, 0.32);
     }
 
     .pilihan-kartu input {
@@ -404,6 +413,7 @@ require_once __DIR__ . '/../includes/header_publik.php';
         color: var(--warna-utama);
         font-weight: 600;
         margin-top: 2px;
+        font-variant-numeric: tabular-nums;
     }
 
     .pilihan-desk {
@@ -426,9 +436,16 @@ require_once __DIR__ . '/../includes/header_publik.php';
         justify-content: space-between;
         gap: 12px;
         padding: 10px 12px;
-        border: 1px solid var(--warna-dingin);
+        border: 1.5px solid rgba(169, 183, 198, 0.55);
         border-radius: var(--radius-input);
         background-color: var(--warna-latar);
+        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .baris-bunga.terisi {
+        border-color: var(--warna-utama);
+        background-color: rgba(247, 200, 211, 0.22);
+        box-shadow: var(--bayangan-tipis);
     }
 
     .baris-bunga-info {
@@ -513,12 +530,24 @@ require_once __DIR__ . '/../includes/header_publik.php';
         align-items: center;
         gap: 8px;
         padding: 10px 12px;
-        border: 1.5px solid var(--warna-dingin);
+        border: 1.5px solid rgba(169, 183, 198, 0.65);
         border-radius: var(--radius-input);
         cursor: pointer;
         min-height: 44px;
         font-size: 0.92rem;
         font-weight: 500;
+        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .opsi-pilihan-radio:hover {
+        border-color: var(--warna-utama);
+        transform: translateY(-1px);
+    }
+
+    .opsi-pilihan-radio:has(input:checked),
+    .opsi-pilihan-radio.terpilih {
+        border-color: var(--warna-utama);
+        background-color: rgba(247, 200, 211, 0.24);
     }
 
     .opsi-pilihan-radio input {
@@ -548,7 +577,8 @@ require_once __DIR__ . '/../includes/header_publik.php';
         gap: 10px;
         padding: 8px 0;
         font-size: 0.92rem;
-        border-bottom: 1px dashed var(--warna-dingin);
+        border-bottom: 1px dashed rgba(180, 106, 114, 0.25);
+        font-variant-numeric: tabular-nums;
     }
 
     .baris-ringkasan.total-utama {
@@ -561,10 +591,12 @@ require_once __DIR__ . '/../includes/header_publik.php';
 
     .kotak-dp-ringkasan {
         background-color: var(--warna-latar);
+        border: 1px solid rgba(180, 106, 114, 0.22);
         border-radius: var(--radius-input);
         padding: 12px 14px;
         margin: 12px 0 16px;
         font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
     }
 
     .kotak-dp-ringkasan strong {
@@ -575,7 +607,7 @@ require_once __DIR__ . '/../includes/header_publik.php';
         width: 100%;
     }
 
-    /* Tampilan Sukses PRG */
+    /* Tampilan Sukses PRG (Konsep Tiket / Struk Butik) */
     .wadah-sukses {
         max-width: 680px;
         margin: 0 auto;
@@ -585,21 +617,35 @@ require_once __DIR__ . '/../includes/header_publik.php';
         border-top: 4px solid var(--warna-pendukung);
     }
 
+    .tiket-kepala-sukses {
+        padding-bottom: 20px;
+        margin-bottom: 18px;
+        border-bottom: 2px dashed rgba(180, 106, 114, 0.3);
+    }
+
     .kotak-nomor-sukses {
-        background-color: var(--warna-latar);
-        border: 1.5px dashed var(--warna-utama);
-        border-radius: var(--radius-input);
-        padding: 16px;
+        background: linear-gradient(145deg, rgba(247, 200, 211, 0.32) 0%, var(--warna-latar) 100%);
+        border: 1.5px solid rgba(180, 106, 114, 0.45);
+        border-radius: var(--radius-kartu);
+        padding: 18px 16px;
         text-align: center;
-        margin: 16px 0 20px;
+        margin: 16px 0 0;
+        box-shadow: 0 8px 20px -10px rgba(180, 106, 114, 0.2);
     }
 
     .nomor-pesanan-besar {
+        display: inline-block;
         font-family: var(--font-judul);
-        font-size: 1.45rem;
+        font-size: 1.4rem;
         font-weight: 700;
         color: var(--warna-utama);
-        margin: 6px 0 12px;
+        background-color: var(--warna-putih);
+        border: 1px solid rgba(180, 106, 114, 0.35);
+        border-radius: var(--radius-input);
+        padding: 8px 18px;
+        margin: 8px 0 14px;
+        letter-spacing: 0.04em;
+        font-variant-numeric: tabular-nums;
         word-break: break-word;
     }
 
@@ -628,18 +674,23 @@ require_once __DIR__ . '/../includes/header_publik.php';
         <?php if ($pesanan_berhasil !== null): ?>
             <div class="wadah-sukses">
                 <section class="kartu kartu-sukses" aria-label="Ringkasan Pesanan Berhasil">
-                    <h1 style="color: var(--warna-utama); margin-bottom: 6px;">Pesanan Berhasil Dibuat</h1>
-                    <p style="margin-bottom: 0;">Simpan nomor pesanan Anda di bawah ini untuk mengecek status pengerjaan.</p>
+                    <div class="tiket-kepala-sukses">
+                        <span class="label-editorial">Tiket Konfirmasi Pesanan</span>
+                        <h1 style="color: var(--warna-utama); margin-bottom: 6px;">Pesanan Berhasil Dibuat</h1>
+                        <p style="margin-bottom: 0;">Simpan nomor pesanan Anda di bawah ini untuk mengecek status pengerjaan.</p>
 
-                    <div class="kotak-nomor-sukses">
-                        <span class="bantuan-input">Nomor Pesanan Anda</span>
-                        <div class="nomor-pesanan-besar" id="teksNomorPesanan">
-                            <?= htmlspecialchars((string) $pesanan_berhasil['nomor_pesanan'], ENT_QUOTES, 'UTF-8') ?>
+                        <div class="kotak-nomor-sukses">
+                            <span class="bantuan-input" style="display: block;">Nomor Pesanan Anda</span>
+                            <div class="nomor-pesanan-besar" id="teksNomorPesanan">
+                                <?= htmlspecialchars((string) $pesanan_berhasil['nomor_pesanan'], ENT_QUOTES, 'UTF-8') ?>
+                            </div>
+                            <div>
+                                <button type="button" class="tombol tombol-garis" id="tombolSalinNomor">
+                                    Salin Nomor Pesanan
+                                </button>
+                            </div>
+                            <div id="statusSalin" class="bantuan-input" style="margin-top: 6px;"></div>
                         </div>
-                        <button type="button" class="tombol tombol-garis" id="tombolSalinNomor">
-                            Salin Nomor Pesanan
-                        </button>
-                        <div id="statusSalin" class="bantuan-input" style="margin-top: 6px;"></div>
                     </div>
 
                     <div class="baris-ringkasan">
@@ -719,6 +770,7 @@ require_once __DIR__ . '/../includes/header_publik.php';
             </script>
         <?php else: ?>
             <div class="kepala-halaman-pesan">
+                <span class="label-editorial">Studio Buket Custom</span>
                 <h1>Pesan Buket Custom</h1>
                 <p>Rangkai buket bunga atau buket uang sesuai keinginan Anda tanpa perlu membuat akun.</p>
             </div>
@@ -1184,6 +1236,19 @@ require_once __DIR__ . '/../includes/header_publik.php';
                         elUang.textContent = formatRp(nominalUang);
                         elTotal.textContent = formatRp(total);
                         elDp.textContent = formatRp(dp);
+
+                        // Sorot kartu pilihan aktif & baris bunga terisi (fallback selain :has())
+                        document.querySelectorAll('.pilihan-kartu, .opsi-pilihan-radio').forEach(function (label) {
+                            var inp = label.querySelector('input');
+                            if (inp) {
+                                label.classList.toggle('terpilih', !!inp.checked);
+                            }
+                        });
+                        document.querySelectorAll('.baris-bunga').forEach(function (baris) {
+                            var inp = baris.querySelector('.input-komponen-bunga');
+                            var jml = inp ? parseInt(inp.value || '0', 10) : 0;
+                            baris.classList.toggle('terisi', jml > 0);
+                        });
                     }
 
                     radioProduk.forEach(function (r) {

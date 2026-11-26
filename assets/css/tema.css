@@ -28,10 +28,10 @@
     --radius-input: 10px;
     --radius-kecil: 6px;
 
-    /* Bayangan Halus */
-    --bayangan-tipis: 0 2px 8px rgba(45, 58, 71, 0.06);
-    --bayangan-kartu: 0 4px 16px rgba(45, 58, 71, 0.08);
-    --bayangan-tegas: 0 8px 24px rgba(45, 58, 71, 0.12);
+    /* Bayangan Hangat Bernuansa Rosewood */
+    --bayangan-tipis: 0 4px 14px -4px rgba(180, 106, 114, 0.12);
+    --bayangan-kartu: 0 12px 32px -10px rgba(180, 106, 114, 0.16);
+    --bayangan-tegas: 0 18px 38px -12px rgba(180, 106, 114, 0.24);
 }
 
 /* --------------------------------------------------------------------------
@@ -55,6 +55,8 @@ html, body {
 
 body {
     background-color: var(--warna-latar);
+    background-image: radial-gradient(ellipse 90% 50% at 50% -8%, rgba(247, 200, 211, 0.42) 0%, rgba(255, 247, 230, 0) 72%);
+    background-repeat: no-repeat;
     color: var(--warna-teks);
     font-family: var(--font-isi);
     line-height: 1.6;
@@ -62,6 +64,30 @@ body {
     display: flex;
     flex-direction: column;
     -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+/* Lapisan tekstur serat kertas tipis (paper grain) khusus halaman publik */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='kertas'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23kertas)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+}
+
+/* Area admin tetap bersih & datar agar nyaman untuk operasional */
+body.halaman-admin {
+    background-color: var(--warna-admin-latar);
+    background-image: none;
+}
+
+body.halaman-admin::before {
+    display: none;
 }
 
 main {
@@ -104,6 +130,21 @@ a {
     transition: color 0.2s ease, opacity 0.2s ease;
 }
 
+/* Utilitas Tipografi Editorial & Angka Sejajar */
+.label-editorial {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--warna-utama);
+    margin-bottom: 6px;
+}
+
+.angka-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
 /* Wadah Isi (Container) */
 .wadah {
     width: 100%;
@@ -129,15 +170,23 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   Header Publik
+   Header Publik (Efek Kaca Buram)
    -------------------------------------------------------------------------- */
 .header-publik {
-    background-color: var(--warna-putih);
-    border-bottom: 1px solid rgba(169, 183, 198, 0.35);
+    background-color: rgba(255, 247, 230, 0.9);
+    border-bottom: 1px solid rgba(180, 106, 114, 0.2);
     position: sticky;
     top: 0;
     z-index: 99;
     box-shadow: var(--bayangan-tipis);
+}
+
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+    .header-publik {
+        background-color: rgba(255, 247, 230, 0.78);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
 }
 
 .header-publik-bar {
@@ -232,12 +281,14 @@ a {
         top: 100%;
         left: 0;
         right: 0;
-        background-color: var(--warna-putih);
+        background-color: rgba(255, 247, 230, 0.96);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
         flex-direction: column;
         align-items: stretch;
         padding: 12px 16px 16px;
         box-shadow: var(--bayangan-tegas);
-        border-bottom: 1px solid var(--warna-dingin);
+        border-bottom: 1px solid rgba(180, 106, 114, 0.22);
         gap: 6px;
     }
 
@@ -266,28 +317,33 @@ a {
     border: 2px solid transparent;
     cursor: pointer;
     min-height: 44px; /* Ramah sentuhan jari */
-    transition: background-color 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+    transition: background-color 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.16s ease, box-shadow 0.22s ease;
     text-align: center;
 }
 
 .tombol:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     box-shadow: var(--bayangan-tipis);
 }
 
 .tombol:active {
-    transform: translateY(0);
+    transform: translateY(1px);
 }
 
-/* Tombol Utama: Rosewood (#B46A72) dengan teks putih */
+/* Tombol Utama: Gradasi lembut Rosewood (#B46A72 -> #9E565E) dengan teks putih */
 .tombol-utama {
-    background-color: var(--warna-utama);
+    background: linear-gradient(135deg, #B46A72 0%, #9E565E 100%);
     color: var(--warna-putih);
 }
 
 .tombol-utama:hover {
-    background-color: #9f5b62;
+    background: linear-gradient(135deg, #A95F67 0%, #8F4B53 100%);
     color: var(--warna-putih);
+    box-shadow: 0 10px 22px -6px rgba(180, 106, 114, 0.42);
+}
+
+.tombol-utama:active {
+    box-shadow: 0 4px 10px -4px rgba(180, 106, 114, 0.35);
 }
 
 /* Tombol Sekunder: Sage Leaf (#A8B58A) dengan teks putih */
@@ -321,7 +377,17 @@ a {
     border-radius: var(--radius-kartu);
     padding: 16px;
     box-shadow: var(--bayangan-kartu);
-    border: 1px solid rgba(169, 183, 198, 0.3);
+    border: 1px solid rgba(180, 106, 114, 0.18);
+}
+
+/* Bingkai garis dalam tipis menyerupai kartu ucapan butik pada halaman publik */
+body:not(.halaman-admin) .kartu {
+    outline: 1px solid rgba(180, 106, 114, 0.22);
+    outline-offset: -8px;
+}
+
+body.halaman-admin .kartu {
+    border: 1px solid rgba(169, 183, 198, 0.35);
 }
 
 @media (min-width: 640px) {

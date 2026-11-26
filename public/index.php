@@ -51,7 +51,7 @@ $produk_contoh_b = [
     <section class="hero-b">
         <div class="wadah hero-b-wadah">
             <div class="hero-b-teks">
-                <span style="font-size: 0.82rem; font-weight: 600; color: #7b8e5c; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 8px;">
+                <span class="label-editorial" style="color: #7b8e5c; margin-bottom: 8px;">
                     Handmade with Love &bull; Tanpa Akun
                 </span>
                 <h1 class="hero-b-judul">
