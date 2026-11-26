@@ -16,7 +16,7 @@ Ubah kolom Status saat fitur benar-benar selesai DAN sudah diuji manual. Jangan 
 | 8 | KF-13, 14, 15 | Kalender, pengaturan, kedaluwarsa (jika sempat) | belum | |
 
 ## Usulan pembagian developer (sesuaikan)
-- Rafi (Dev 1): KF-05, KF-06, KF-07, KF-08 (selesai), formulir pesan (KF-02 sampai KF-04), KF-09, uji_admin_pesanan 12/12 lulus, commit [lihat hash dari git log --oneline -1]    .
+- Rafi (Dev 1): KF-05, KF-06, KF-07, KF-08 (selesai), formulir pesan (KF-02 sampai KF-04) (selesai), KF-09, uji_admin_pesanan 12/12 lulus, commit [lihat hash dari git log --oneline -1]    .
 - Putri (Dev 2): KF-01 katalog, halaman Cara Pesan, dan pengujian sisi pelanggan.
 - Yeni (Dev 3): KF-10 daftar pesanan admin dan pengujian sisi admin.
 Tiap orang bekerja di branch sendiri (mis. fitur/katalog) dan menggabungkan lewat pull request.
