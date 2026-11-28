@@ -61,6 +61,7 @@ $judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - ' . $nama_toko : $n
             <nav class="nav-publik" id="navPublik" aria-label="Navigasi Utama">
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/index.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'beranda') ? 'aktif' : '' ?>">Beranda</a>
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/katalog.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'katalog') ? 'aktif' : '' ?>">Katalog</a>
+                <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/cara_pesan.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'cara_pesan') ? 'aktif' : '' ?>">Cara Pesan</a>
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/cek_status.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'cek_status') ? 'aktif' : '' ?>">Cek Status Pesanan</a>
             </nav>
         </div>

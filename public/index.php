@@ -63,7 +63,7 @@ $produk_contoh_b = [
                 </p>
                 <div>
                     <!-- TODO: KF-02 Formulir Pemesanan Kustomisasi -->
-                    <a href="#" class="tombol tombol-utama" style="padding: 12px 28px;">
+                    <a href="pesan.php" class="tombol tombol-utama" style="padding: 12px 28px;">
                         Pesan Buket Custom &rarr;
                     </a>
                 </div>
@@ -103,7 +103,7 @@ $produk_contoh_b = [
             <div class="wadah-kategori-bulat">
                 <!-- Kategori 1: Buket Bunga -->
                 <!-- TODO: KF-01 Filter Kategori Bunga -->
-                <a href="#" class="item-kategori-bulat">
+                <a href="katalog.php?jenis=bunga" class="item-kategori-bulat">
                     <div class="lingkaran-ikon-b">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="3"></circle>
@@ -118,7 +118,7 @@ $produk_contoh_b = [
 
                 <!-- Kategori 2: Buket Uang -->
                 <!-- TODO: KF-01 Filter Kategori Uang -->
-                <a href="#" class="item-kategori-bulat">
+                <a href="katalog.php?jenis=uang" class="item-kategori-bulat">
                     <div class="lingkaran-ikon-b">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="6" width="20" height="12" rx="2"></rect>
@@ -131,7 +131,7 @@ $produk_contoh_b = [
 
                 <!-- Kategori 3: Buket Custom -->
                 <!-- TODO: KF-01 Filter Kategori Custom -->
-                <a href="#" class="item-kategori-bulat">
+                <a href="pesan.php" class="item-kategori-bulat">
                     <div class="lingkaran-ikon-b">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
@@ -172,7 +172,7 @@ $produk_contoh_b = [
                             <p class="produk-b-harga"><?= htmlspecialchars($produk['harga'], ENT_QUOTES, 'UTF-8') ?></p>
                             <div class="produk-b-aksi">
                                 <!-- TODO: KF-02 Pesan / Kustomisasi Produk -->
-                                <a href="#" class="tombol tombol-garis" style="width: 100%; padding: 8px 12px; font-size: 0.84rem;">
+                                <a href="pesan.php" class="tombol tombol-garis" style="width: 100%; padding: 8px 12px; font-size: 0.84rem;">
                                     Kustomisasi Model Ini
                                 </a>
                             </div>
@@ -184,7 +184,7 @@ $produk_contoh_b = [
             <!-- Tombol Lihat Semua Katalog -->
             <div class="seksi-katalog-b-aksi">
                 <!-- TODO: KF-01 Katalog Lengkap -->
-                <a href="#" class="tombol tombol-sekunder">
+                <a href="katalog.php" class="tombol tombol-sekunder">
                     Lihat Semua Produk Katalog &rarr;
                 </a>
             </div>
@@ -259,7 +259,7 @@ $produk_contoh_b = [
                     Periksa status verifikasi DP, pengerjaan, atau kesiapan buket Anda secara langsung dengan nomor pesanan.
                 </p>
                 <!-- TODO: KF-08 Halaman Cek Status Pesanan -->
-                <a href="#" class="tombol tombol-sekunder" style="background-color: var(--warna-putih); color: var(--warna-utama); font-weight: 700;">
+                <a href="cek_status.php" class="tombol tombol-sekunder" style="background-color: var(--warna-putih); color: var(--warna-utama); font-weight: 700;">
                     Periksa Status Pesanan Sekarang &rarr;
                 </a>
             </div>
