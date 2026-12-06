@@ -8,8 +8,9 @@
 $akar = '../';
 $judul_halaman = 'Beranda';
 $menu_aktif = 'beranda';
+$css_tambahan = ['assets/css/beranda-b.css'];
 
-require_once __DIR__ . '/../includes/varian/header_b.php';
+require_once __DIR__ . '/../includes/header_publik.php';
 
 // Data produk contoh statis (hanya simulasi tampilan, belum menyambung basis data KF-01)
 $produk_contoh_b = [

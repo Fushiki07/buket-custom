@@ -34,6 +34,11 @@ $judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - ' . $nama_toko : $n
     
     <!-- Gaya Utama Proyek (Palet Warna & Tata Letak) -->
     <link rel="stylesheet" href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>assets/css/tema.css">
+    <?php if (!empty($css_tambahan) && is_array($css_tambahan)): ?>
+        <?php foreach ($css_tambahan as $berkas_css): ?>
+            <link rel="stylesheet" href="<?= htmlspecialchars($akar . $berkas_css, ENT_QUOTES, 'UTF-8') ?>">
+        <?php endforeach; ?>
+    <?php endif; ?>
 </head>
 <body>
 
@@ -57,11 +62,12 @@ $judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - ' . $nama_toko : $n
                 ☰
             </button>
 
-            <!-- Menu Navigasi (Hanya Katalog & Cek Status, Tanpa Keranjang & Tanpa Akun) -->
+            <!-- Menu Navigasi (Tanpa Keranjang & Tanpa Akun Pelanggan) -->
             <nav class="nav-publik" id="navPublik" aria-label="Navigasi Utama">
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/index.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'beranda') ? 'aktif' : '' ?>">Beranda</a>
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/katalog.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'katalog') ? 'aktif' : '' ?>">Katalog</a>
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/cara_pesan.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'cara_pesan') ? 'aktif' : '' ?>">Cara Pesan</a>
+                <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/pesan.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'pesan') ? 'aktif' : '' ?>">Pesan Buket</a>
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/cek_status.php" class="nav-link <?= (isset($menu_aktif) && $menu_aktif === 'cek_status') ? 'aktif' : '' ?>">Cek Status Pesanan</a>
             </nav>
         </div>

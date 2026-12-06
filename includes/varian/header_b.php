@@ -60,9 +60,9 @@ $judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - ' . $nama_toko : $n
             <nav class="nav-publik" id="navPublik" aria-label="Navigasi Utama">
                 <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/beranda-b.php" class="nav-link aktif">Beranda</a>
                 <!-- TODO: KF-01 Katalog Pelanggan -->
-                <a href="#" class="nav-link">Katalog</a>
+                <a href="C:\laragon\www\buket-custom\public\katalog.php" class="nav-link">Katalog</a>
                 <!-- TODO: KF-08 Cek Status Pesanan -->
-                <a href="#" class="nav-link">Cek Status Pesanan</a>
+                <a href="C:\laragon\www\buket-custom\public\cek_status.php" class="nav-link">Cek Status Pesanan</a>
             </nav>
         </div>
     </header>

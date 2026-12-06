@@ -226,3 +226,54 @@ function ubah_status_pesanan(PDO $pdo, int $id_pesanan, string $status_baru): ar
         throw new GalatAdminPesanan('Gagal memperbarui status pesanan. Silakan coba lagi.');
     }
 }
+
+/**
+ * Mengambil daftar pesanan untuk halaman admin (KF-10) dengan filter opsional.
+ *
+ * Filter yang didukung:
+ *   - 'status'  : salah satu nilai pada STATUS_PESANAN_VALID
+ *   - 'tanggal' : tanggal pengerjaan format YYYY-MM-DD
+ *
+ * @param PDO   $pdo    Koneksi basis data
+ * @param array $filter Filter pencarian ['status' => string, 'tanggal' => string]
+ * @return array Daftar baris pesanan beserta nama produk
+ */
+function ambil_daftar_pesanan(PDO $pdo, array $filter = []): array
+{
+    $syarat = [];
+    $param  = [];
+
+    $status = trim((string) ($filter['status'] ?? ''));
+    if ($status !== '' && in_array($status, STATUS_PESANAN_VALID, true)) {
+        $syarat[] = 'p.status = ?';
+        $param[]  = $status;
+    }
+
+    $tanggal = trim((string) ($filter['tanggal'] ?? ''));
+    if ($tanggal !== '') {
+        $obj = DateTime::createFromFormat('Y-m-d', $tanggal);
+        if ($obj !== false && $obj->format('Y-m-d') === $tanggal) {
+            $syarat[] = 'p.tanggal_pengerjaan = ?';
+            $param[]  = $tanggal;
+        }
+    }
+
+    $sql = 'SELECT p.id_pesanan, p.nomor_pesanan, p.nama_pemesan, p.no_hp,
+                   p.nama_penerima, p.metode, p.tanggal_pengerjaan,
+                   p.total_harga, p.jumlah_dp, p.batas_bayar,
+                   p.status, p.dp_terverifikasi, p.dibuat_pada,
+                   pr.nama AS nama_produk
+            FROM pesanan p
+            LEFT JOIN produk pr ON pr.id_produk = p.id_produk';
+
+    if ($syarat !== []) {
+        $sql .= ' WHERE ' . implode(' AND ', $syarat);
+    }
+
+    $sql .= ' ORDER BY p.dibuat_pada DESC, p.id_pesanan DESC';
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($param);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}

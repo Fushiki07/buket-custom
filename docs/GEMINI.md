@@ -1,0 +1,1 @@
+Always read and follow the instructions in `.agents/skills/caveman/SKILL.md` for every response in this project.
