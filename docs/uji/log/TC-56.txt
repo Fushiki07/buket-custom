@@ -1,0 +1,130 @@
+﻿=== SEBELUM RUN 1 ===
+PESANAN_COUNT=8
+=== RUN 1: php database/uji_pesanan.php ===
+========================================================
+  UJI KF-07: Simpan Pesanan, DP, Nomor Pesanan
+  Hari ini (Asia/Jakarta): 2026-12-06
+========================================================
+
+[Prasyarat] Memeriksa lingkungan basis data...
+[Prasyarat] Semua prasyarat terpenuhi.
+
+--- Grup 1: Simpan pesanan berhasil (buket bunga) ---
+  [LULUS] TC-P01 — Simpan buket bunga berhasil (2026-12-09)
+         → nomor=BKT-20261209-7277, total=265000, dp=132500, diharapkan total=265000 dp=132500
+  [LULUS] TC-P02 — detail_pesanan tersimpan (1 baris)
+         → baris=1
+  [LULUS] TC-P03 — batas_bayar tersimpan (tidak null)
+         → batas_bayar=2026-12-07 22:31:06
+
+--- Grup 2: Simpan pesanan buket uang ---
+  [LULUS] TC-P04 — Simpan buket uang berhasil (nominal 200rb)
+         → total=310000, dp=155000, diharapkan total=310000 dp=155000
+
+--- Grup 3: Format nomor pesanan ---
+  [LULUS] TC-P05 — Format nomor pesanan BKT-20261210-XXXX
+         → nomor=BKT-20261210-5235
+
+--- Grup 4: Penolakan data tidak valid ---
+  [LULUS] TC-P06 — Tanggal lampau ditolak
+         → Tanggal yang dipilih sudah lewat. Silakan pilih tanggal hari ini atau yang akan datang.
+  [LULUS] TC-P07 — Lead time tidak terpenuhi ditolak (H+2)
+         → Pesanan harus dibuat minimal 3 hari sebelum tanggal pengerjaan. Tanggal paling cepat yang dapat dipilih adalah 2026-12-09.
+  [LULUS] TC-P08 — Kirim tanpa alamat ditolak
+         → Alamat pengiriman wajib diisi untuk metode kirim.
+  [LULUS] TC-P09 — Nominal 0 buket uang ditolak
+         → Nominal uang untuk buket uang wajib lebih dari 0.
+  [LULUS] TC-P10 — Nama pemesan kosong ditolak
+         → Isian 'nama_pemesan' tidak boleh kosong.
+  [LULUS] TC-P11 — Nama pemesan spasi saja ditolak
+         → Data pemesan, nomor HP, penerima, dan tanggal pengerjaan wajib diisi.
+  [LULUS] TC-P13 — Nama pemesan > 100 karakter ditolak
+         → Nama pemesan maksimal 100 karakter.
+  [LULUS] TC-P14 — Nama penerima > 100 karakter ditolak
+         → Nama penerima maksimal 100 karakter.
+  [LULUS] TC-P15 — Format no_hp dengan huruf ditolak
+         → Nomor HP hanya boleh berisi angka, spasi, tanda +, dan tanda -.
+  [LULUS] TC-P16 — Panjang no_hp > 20 karakter ditolak
+         → Nomor HP maksimal 20 karakter.
+  [LULUS] TC-P17 — Kartu ucapan > 500 karakter ditolak
+         → Kartu ucapan maksimal 500 karakter.
+  [LULUS] TC-P18 — Catatan > 500 karakter ditolak
+         → Catatan pesanan maksimal 500 karakter.
+
+--- Grup 5: Kuota penuh (berurutan) ---
+  [LULUS] TC-P12 — Kuota penuh (berurutan) ditolak (2027-01-15)
+         → Maaf, kuota untuk tanggal 2027-01-15 sudah penuh. Silakan pilih tanggal lain.
+
+========================================================
+  RINGKASAN HASIL UJI KF-07
+========================================================
+  Total kasus : 18
+  Lulus       : 18
+  Gagal       : 0
+========================================================
+=== ANTARA RUN 1 & 2 ===
+PESANAN_COUNT=8
+=== RUN 2: php database/uji_pesanan.php ===
+========================================================
+  UJI KF-07: Simpan Pesanan, DP, Nomor Pesanan
+  Hari ini (Asia/Jakarta): 2026-12-06
+========================================================
+
+[Prasyarat] Memeriksa lingkungan basis data...
+[Prasyarat] Semua prasyarat terpenuhi.
+
+--- Grup 1: Simpan pesanan berhasil (buket bunga) ---
+  [LULUS] TC-P01 — Simpan buket bunga berhasil (2026-12-09)
+         → nomor=BKT-20261209-4726, total=265000, dp=132500, diharapkan total=265000 dp=132500
+  [LULUS] TC-P02 — detail_pesanan tersimpan (1 baris)
+         → baris=1
+  [LULUS] TC-P03 — batas_bayar tersimpan (tidak null)
+         → batas_bayar=2026-12-07 22:31:06
+
+--- Grup 2: Simpan pesanan buket uang ---
+  [LULUS] TC-P04 — Simpan buket uang berhasil (nominal 200rb)
+         → total=310000, dp=155000, diharapkan total=310000 dp=155000
+
+--- Grup 3: Format nomor pesanan ---
+  [LULUS] TC-P05 — Format nomor pesanan BKT-20261210-XXXX
+         → nomor=BKT-20261210-5283
+
+--- Grup 4: Penolakan data tidak valid ---
+  [LULUS] TC-P06 — Tanggal lampau ditolak
+         → Tanggal yang dipilih sudah lewat. Silakan pilih tanggal hari ini atau yang akan datang.
+  [LULUS] TC-P07 — Lead time tidak terpenuhi ditolak (H+2)
+         → Pesanan harus dibuat minimal 3 hari sebelum tanggal pengerjaan. Tanggal paling cepat yang dapat dipilih adalah 2026-12-09.
+  [LULUS] TC-P08 — Kirim tanpa alamat ditolak
+         → Alamat pengiriman wajib diisi untuk metode kirim.
+  [LULUS] TC-P09 — Nominal 0 buket uang ditolak
+         → Nominal uang untuk buket uang wajib lebih dari 0.
+  [LULUS] TC-P10 — Nama pemesan kosong ditolak
+         → Isian 'nama_pemesan' tidak boleh kosong.
+  [LULUS] TC-P11 — Nama pemesan spasi saja ditolak
+         → Data pemesan, nomor HP, penerima, dan tanggal pengerjaan wajib diisi.
+  [LULUS] TC-P13 — Nama pemesan > 100 karakter ditolak
+         → Nama pemesan maksimal 100 karakter.
+  [LULUS] TC-P14 — Nama penerima > 100 karakter ditolak
+         → Nama penerima maksimal 100 karakter.
+  [LULUS] TC-P15 — Format no_hp dengan huruf ditolak
+         → Nomor HP hanya boleh berisi angka, spasi, tanda +, dan tanda -.
+  [LULUS] TC-P16 — Panjang no_hp > 20 karakter ditolak
+         → Nomor HP maksimal 20 karakter.
+  [LULUS] TC-P17 — Kartu ucapan > 500 karakter ditolak
+         → Kartu ucapan maksimal 500 karakter.
+  [LULUS] TC-P18 — Catatan > 500 karakter ditolak
+         → Catatan pesanan maksimal 500 karakter.
+
+--- Grup 5: Kuota penuh (berurutan) ---
+  [LULUS] TC-P12 — Kuota penuh (berurutan) ditolak (2027-01-15)
+         → Maaf, kuota untuk tanggal 2027-01-15 sudah penuh. Silakan pilih tanggal lain.
+
+========================================================
+  RINGKASAN HASIL UJI KF-07
+========================================================
+  Total kasus : 18
+  Lulus       : 18
+  Gagal       : 0
+========================================================
+=== SESUDAH RUN 2 ===
+PESANAN_COUNT=8

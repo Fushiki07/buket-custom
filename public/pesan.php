@@ -211,11 +211,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $komponen_kirim[] = ['id_komponen' => (int) $isian['pembungkus_id'], 'jumlah' => 1];
         }
 
-        // Untuk produk buket bunga, nominal_uang harus 0 (aturan hitung_harga_pesanan)
-        $jenis_terpilih = $produk_by_id[$isian['id_produk']]['jenis'] ?? '';
-        $nominal_kirim  = 0;
-        if ($jenis_terpilih === 'uang') {
-            $nominal_kirim = (int) preg_replace('/\D+/', '', $isian['nominal_uang']);
+        // Parsing nominal_uang dengan mempertahankan tanda minus agar nilai negatif dan nominal pada buket bunga tetap divalidasi server
+        $teks_nominal = str_replace(['.', ',', ' '], '', trim($isian['nominal_uang']));
+        if ($teks_nominal === '') {
+            $nominal_kirim = 0;
+        } elseif (preg_match('/^-?\d+$/', $teks_nominal)) {
+            $nominal_kirim = (int) $teks_nominal;
+        } else {
+            $nominal_kirim = -1;
         }
 
         try {
@@ -257,6 +260,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'tanggal_pengerjaan' => $hasil_simpan['tanggal_pengerjaan'],
                 'komponen'           => $rincian_komponen,
             ];
+
+            // Hapus token CSRF agar pengiriman ganda cepat dengan token sama ditolak
+            unset($_SESSION['csrf_token_pesan']);
 
             // Pola Post-Redirect-Get (PRG) agar refresh tidak mengirim pesanan ganda
             header('Location: pesan.php?berhasil=1');
@@ -1266,6 +1272,17 @@ require_once __DIR__ . '/../includes/header_publik.php';
                     radioMetode.forEach(function (r) {
                         r.addEventListener('change', perbaruiTampilanMetode);
                     });
+
+                    var formPesan = document.getElementById('formPesanBuket');
+                    if (formPesan) {
+                        formPesan.addEventListener('submit', function () {
+                            var btn = formPesan.querySelector('button[type="submit"]');
+                            if (btn) {
+                                btn.disabled = true;
+                                btn.textContent = 'Mengirim...';
+                            }
+                        });
+                    }
 
                     perbaruiTampilanMetode();
                     hitungEstimasi();

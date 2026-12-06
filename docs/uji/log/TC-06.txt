@@ -1,0 +1,6 @@
+Pengaturan awal: {"batas_bayar_jam":"24","biaya_kemasan":"10000","kuota_harian":"5","lead_time_hari":"3","persen_dp":"50"}
+GET /public/cara_pesan.php => HTTP 200
+Tampil kuota(5)=1, lead(3)=1, dp(50)=1, batas(24)=1
+Ubah kuota_harian => 7; GET cara_pesan.php tampil '7' => YA
+SELECT kuota_harian setelah dikembalikan => 5 (awal=5)
+

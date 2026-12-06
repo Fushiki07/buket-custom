@@ -1,0 +1,2 @@
+Lompat menunggu_pembayaran->selesai => status tetap 'menunggu_pembayaran'
+Mundur selesai->diproses => status tetap 'selesai'

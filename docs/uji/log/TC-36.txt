@@ -1,0 +1,7 @@
+Gagal #1 => Username atau kata sandi salah. Sisa percobaan: 4.
+Gagal #2 => Username atau kata sandi salah. Sisa percobaan: 3.
+Gagal #3 => Username atau kata sandi salah. Sisa percobaan: 2.
+Gagal #4 => Username atau kata sandi salah. Sisa percobaan: 1.
+Gagal #5 => Terlalu banyak percobaan gagal. Akun dikunci sementara selama 5 menit.
+Kirim password BENAR saat terkunci => HTTP 200, ditolak=YA, pesan='Terlalu banyak percobaan gagal. Coba lagi dalam 5 menit.'
+

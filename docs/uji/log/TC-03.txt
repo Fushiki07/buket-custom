@@ -1,0 +1,4 @@
+GET /public/katalog.php?jenis=bunga => HTTP 200, jumlah=6 (DB=6)
+GET /public/katalog.php?jenis=uang => HTTP 200, jumlah=4 (DB=4)
+GET /public/katalog.php => HTTP 200, jumlah=10 (DB=10)
+

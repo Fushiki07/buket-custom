@@ -1,0 +1,2 @@
+Nomor=BKT-20261209-0000, HP=0025 => pesan='Nomor Pesanan Format: BKT-YYYYMMDD-XXXX 4 Digit Terakhir Nomor HP Tepat 4 angka terakhir Cek Status Pesanan Pesanan tidak ditemukan.'
+Sama dengan TC-26: YA

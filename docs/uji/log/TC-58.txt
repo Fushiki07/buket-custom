@@ -1,0 +1,78 @@
+﻿=== SEBELUM RUN 1 ===
+PESANAN_COUNT=8
+=== RUN 1: php database/uji_admin_pesanan.php ===
+========================================================
+  UJI KF-11 & KF-12: Konfirmasi DP & Ubah Status Admin
+  Hari ini (Asia/Jakarta): 2026-12-06
+========================================================
+
+[Grup 1] Konfirmasi DP (konfirmasi_dp)
+  [LULUS] K1-01 — Konfirmasi DP berhasil pada pesanan menunggu_pembayaran
+  [LULUS] K1-02 — Konfirmasi DP ditolak jika dilakukan dua kali pada pesanan yang sama
+         → DP untuk pesanan ini sudah terverifikasi sebelumnya.
+  [LULUS] K1-03 — Konfirmasi DP ditolak pada pesanan berstatus dibatalkan
+         → Konfirmasi DP ditolak karena status pesanan saat ini adalah 'dibatalkan'.
+  [LULUS] K1-04 — Konfirmasi DP ditolak pada pesanan berstatus kedaluwarsa
+         → Konfirmasi DP ditolak karena status pesanan saat ini adalah 'kedaluwarsa'.
+
+[Grup 2] Alur status AB-07 & penolakan lompat/mundur
+  [LULUS] K2-01 — Mengubah ke 'dikonfirmasi' lewat ubah_status_pesanan ditolak (wajib konfirmasi_dp)
+         → Status tidak dapat diubah ke 'dikonfirmasi' secara langsung. Gunakan konfirmasi_dp() agar verifikasi DP tercatat.
+  [LULUS] K2-02 — Lompat status dari 'dikonfirmasi' ke 'siap' atau 'selesai' ditolak
+  [LULUS] K2-03 — Mundur status dari 'diproses' ke 'dikonfirmasi' ditolak
+         → Status tidak dapat diubah ke 'dikonfirmasi' secara langsung. Gunakan konfirmasi_dp() agar verifikasi DP tercatat.
+  [LULUS] K2-04 — Alur normal bertahap lulus: dikonfirmasi -> diproses -> siap -> selesai
+
+[Grup 3] Pembatalan dari status aktif
+  [LULUS] K3-01 — Pembatalan berhasil dari menunggu_pembayaran, dikonfirmasi, diproses, dan siap
+
+[Grup 4] Status final & ID tidak ditemukan
+  [LULUS] K4-01 — Status final ('selesai', 'dibatalkan', 'kedaluwarsa') menolak semua perubahan status
+  [LULUS] K4-02 — ID pesanan tidak ditemukan ditolak dengan pesan aman pada konfirmasi_dp dan ubah_status_pesanan
+         → Pesanan tidak ditemukan.
+  [LULUS] K5-01 — Jumlah baris tabel pesanan sebelum dan sesudah uji tetap sama
+         → Sebelum: 8, Sesudah: 8
+
+========================================================
+  RINGKASAN: 12 lulus, 0 gagal
+========================================================
+=== ANTARA RUN 1 & 2 ===
+PESANAN_COUNT=8
+=== RUN 2: php database/uji_admin_pesanan.php ===
+========================================================
+  UJI KF-11 & KF-12: Konfirmasi DP & Ubah Status Admin
+  Hari ini (Asia/Jakarta): 2026-12-06
+========================================================
+
+[Grup 1] Konfirmasi DP (konfirmasi_dp)
+  [LULUS] K1-01 — Konfirmasi DP berhasil pada pesanan menunggu_pembayaran
+  [LULUS] K1-02 — Konfirmasi DP ditolak jika dilakukan dua kali pada pesanan yang sama
+         → DP untuk pesanan ini sudah terverifikasi sebelumnya.
+  [LULUS] K1-03 — Konfirmasi DP ditolak pada pesanan berstatus dibatalkan
+         → Konfirmasi DP ditolak karena status pesanan saat ini adalah 'dibatalkan'.
+  [LULUS] K1-04 — Konfirmasi DP ditolak pada pesanan berstatus kedaluwarsa
+         → Konfirmasi DP ditolak karena status pesanan saat ini adalah 'kedaluwarsa'.
+
+[Grup 2] Alur status AB-07 & penolakan lompat/mundur
+  [LULUS] K2-01 — Mengubah ke 'dikonfirmasi' lewat ubah_status_pesanan ditolak (wajib konfirmasi_dp)
+         → Status tidak dapat diubah ke 'dikonfirmasi' secara langsung. Gunakan konfirmasi_dp() agar verifikasi DP tercatat.
+  [LULUS] K2-02 — Lompat status dari 'dikonfirmasi' ke 'siap' atau 'selesai' ditolak
+  [LULUS] K2-03 — Mundur status dari 'diproses' ke 'dikonfirmasi' ditolak
+         → Status tidak dapat diubah ke 'dikonfirmasi' secara langsung. Gunakan konfirmasi_dp() agar verifikasi DP tercatat.
+  [LULUS] K2-04 — Alur normal bertahap lulus: dikonfirmasi -> diproses -> siap -> selesai
+
+[Grup 3] Pembatalan dari status aktif
+  [LULUS] K3-01 — Pembatalan berhasil dari menunggu_pembayaran, dikonfirmasi, diproses, dan siap
+
+[Grup 4] Status final & ID tidak ditemukan
+  [LULUS] K4-01 — Status final ('selesai', 'dibatalkan', 'kedaluwarsa') menolak semua perubahan status
+  [LULUS] K4-02 — ID pesanan tidak ditemukan ditolak dengan pesan aman pada konfirmasi_dp dan ubah_status_pesanan
+         → Pesanan tidak ditemukan.
+  [LULUS] K5-01 — Jumlah baris tabel pesanan sebelum dan sesudah uji tetap sama
+         → Sebelum: 8, Sesudah: 8
+
+========================================================
+  RINGKASAN: 12 lulus, 0 gagal
+========================================================
+=== SESUDAH RUN 2 ===
+PESANAN_COUNT=8

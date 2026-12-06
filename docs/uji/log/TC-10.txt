@@ -1,0 +1,3 @@
+kemarin (2026-12-05) => ditolak=YA, pesanJelas=YA
+hari_ini (2026-12-06) => ditolak=YA, pesanJelas=YA
+

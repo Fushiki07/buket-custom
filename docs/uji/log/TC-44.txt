@@ -1,0 +1,4 @@
+Ubah ke diproses => DB=diproses, cek_status tampil 'Diproses'=YA
+Ubah ke siap => DB=siap, cek_status tampil 'Siap'=YA
+Ubah ke selesai => DB=selesai, cek_status tampil 'Selesai'=YA
+

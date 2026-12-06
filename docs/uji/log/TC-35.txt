@@ -1,0 +1,3 @@
+Cache-Control admin/index.php: no-store, no-cache, must-revalidate, max-age=0
+POST /admin/logout.php => HTTP 302, Location=login.php
+Akses ulang admin/index.php => HTTP 302, Location=../admin/login.php

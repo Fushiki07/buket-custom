@@ -1,0 +1,19 @@
+Pengukuran 5x GET http://buket-custom.test/public/index.php (tanpa cache):
+  Run 1: 4.06 ms (0.0041 s)
+  Run 2: 2.65 ms (0.0026 s)
+  Run 3: 2.28 ms (0.0023 s)
+  Run 4: 2.9 ms (0.0029 s)
+  Run 5: 2.42 ms (0.0024 s)
+Rata-rata index.php: 2.86 ms, Maks: 4.06 ms (batas < 3000 ms)
+
+Pengukuran 5x GET http://buket-custom.test/public/pesan.php:
+Rata-rata pesan.php: 27.49 ms
+
+Pengukuran 5x hitung_harga_pesanan() (server-side):
+  Run 1: 1.43 ms (0.0014 s)
+  Run 2: 0.91 ms (0.0009 s)
+  Run 3: 0.95 ms (0.0009 s)
+  Run 4: 0.84 ms (0.0008 s)
+  Run 5: 0.86 ms (0.0009 s)
+Rata-rata hitung_harga_pesanan: 1 ms, Maks: 1.43 ms (batas < 1000 ms)
+

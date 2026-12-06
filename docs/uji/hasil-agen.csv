@@ -1,0 +1,61 @@
+ID,Tanggal uji,Hasil aktual,Status,Bukti,Catatan
+TC-54,2026-12-06,"Run 1: 16 LULUS, 0 GAGAL; Run 2: 16 LULUS, 0 GAGAL. Baris pesanan sebelum=8, antara=8, sesudah=8.",Lulus,docs/uji/log/TC-54.txt,Dijalankan dua kali dengan PHP CLI Laragon (8.1.10)
+TC-55,2026-12-06,"Run 1: 12 LULUS, 0 GAGAL; Run 2: 12 LULUS, 0 GAGAL. Baris pesanan sebelum=8, antara=8, sesudah=8.",Lulus,docs/uji/log/TC-55.txt,Dijalankan dua kali dengan PHP CLI Laragon (8.1.10)
+TC-56,2026-12-06,"Run 1: 18 LULUS, 0 GAGAL; Run 2: 18 LULUS, 0 GAGAL. Baris pesanan sebelum=8, antara=8, sesudah=8.",Lulus,docs/uji/log/TC-56.txt,Dijalankan dua kali dengan PHP CLI Laragon (8.1.10)
+TC-57,2026-12-06,"Run 1: 18 LULUS, 0 GAGAL; Run 2: 18 LULUS, 0 GAGAL. Baris pesanan sebelum=8, antara=8, sesudah=8.",Lulus,docs/uji/log/TC-57.txt,Dijalankan dua kali dengan PHP CLI Laragon (8.1.10)
+TC-58,2026-12-06,"Run 1: 12 LULUS, 0 GAGAL; Run 2: 12 LULUS, 0 GAGAL. Baris pesanan sebelum=8, antara=8, sesudah=8.",Lulus,docs/uji/log/TC-58.txt,Dijalankan dua kali dengan PHP CLI Laragon (8.1.10)
+TC-59,2026-12-06,"34 berkas PHP diperiksa dengan php -l; seluruhnya No syntax errors detected, 0 error.",Lulus,docs/uji/log/TC-59.txt,Menggunakan PowerShell Get-ChildItem rekursif + php -l
+TC-60,2026-12-06,"git ls-files config/ hanya berisi config.example.php, koneksi.php, toko.php; config/config.php dan .env diabaikan di .gitignore; git grep password hanya menemukan kode aplikasi/dokumentasi tanpa kredensial.",Lulus,docs/uji/log/TC-60.txt,Diperiksa pada repositori lokal (git ls-files, .gitignore, git grep); GitHub tidak diakses
+TC-38,2026-12-06,"Tabel admin (1 baris, username=admin) memiliki password_hash panjang 60 karakter, prefix $2y$10$, algoritma bcrypt; bukan teks asli.",Lulus,docs/uji/log/TC-38.txt,Dicek via PDO (config/koneksi.php)
+TC-52,2026-12-06,"Query GROUP BY nomor_pesanan HAVING COUNT(*)>1 menghasilkan 0 baris (tidak ada nomor pesanan ganda).",Lulus,docs/uji/log/TC-52.txt,Dicek via PDO (config/koneksi.php)
+TC-01,2026-12-06,"10 produk aktif tampil di katalog.php dengan nama, gambar/penanda, dan harga dasar; produk nonaktif tidak tampil.",Lulus,docs/uji/log/TC-01.txt,Skrip HTTP PHP cURL
+TC-02,2026-12-06,"Jumlah kartu produk di katalog.php (10) sama dengan SELECT COUNT(*) FROM produk WHERE aktif=1 (10); produk nonaktif (id=8) tidak tampil.",Lulus,docs/uji/log/TC-02.txt,Skrip HTTP PHP cURL + PDO
+TC-03,2026-12-06,"Filter jenis=bunga tampil 6 produk, jenis=uang tampil 4 produk, Lihat semua kembali tampil 10 produk.",Lulus,docs/uji/log/TC-03.txt,Skrip HTTP PHP cURL
+TC-04,2026-12-06,"Mengakses pesan.php?produk=1 menampilkan produk ID 1 dalam keadaan terpilih (checked).",Lulus,docs/uji/log/TC-04.txt,Skrip HTTP PHP cURL
+TC-05,2026-12-06,"Semua tautan header dan tombol pada 5 halaman publik berstatus HTTP 200 tanpa '#' atau 404; menu header konsisten.",Lulus,docs/uji/log/TC-05.txt,Skrip HTTP PHP cURL
+TC-06,2026-12-06,"Angka kuota (5), lead time (3), DP (50), batas bayar (24) sesuai DB; saat kuota diubah ke 7 halaman ikut menampilkan 7; dikembalikan ke 5.",Lulus,docs/uji/log/TC-06.txt,Nilai pengaturan dikembalikan ke 5 dan diverifikasi SELECT
+TC-07,2026-12-06,"Pesanan buket bunga (H+5, 2 komponen) tersimpan dengan nomor BKT-YYYYMMDD-XXXX, total 280000, DP 140000 (50%), batas bayar 24 jam.",Lulus,docs/uji/log/TC-07.txt,Data uji UJI-AGEN dihapus setelah batch
+TC-08,2026-12-06,"Buket uang (dasar 100000 + nominal 200000 + hiasan 5000 + kemasan 10000) menampilkan total 315.000 dan DP 157.500 (50%).",Lulus,docs/uji/log/TC-08.txt,Data uji UJI-AGEN dihapus setelah batch
+TC-09,2026-12-06,"Mengosongkan nama_pemesan, no_hp, nama_penerima, atau tanggal_pengerjaan ditolak dan isian lain tetap dipertahankan.",Lulus,docs/uji/log/TC-09.txt,Skrip HTTP PHP cURL
+TC-10,2026-12-06,"Tanggal kemarin dan hari ini ditolak dengan pesan aturan minimal H-3.",Lulus,docs/uji/log/TC-10.txt,Tanggal relatif terhadap 2026-12-06
+TC-11,2026-12-06,"Tanggal tepat H+3 (2026-12-09) diterima; tanggal H+2 (2026-12-08) ditolak.",Lulus,docs/uji/log/TC-11.txt,Tanggal relatif terhadap 2026-12-06
+TC-12,2026-12-06,"Setelah perbaikan public/pesan.php: buket uang nominal negatif (-50000), nominal 0, dan buket bunga dengan nominal 50000 ketiganya ditolak dengan pesan jelas.",Lulus,docs/uji/log/TC-12.txt,Diperbaiki & diuji ulang (sebelumnya Gagal)
+TC-13,2026-12-06,"Metode kirim dengan alamat kosong ditolak dengan pesan wajib mengisi alamat.",Lulus,docs/uji/log/TC-13.txt,Skrip HTTP PHP cURL
+TC-14,2026-12-06,"No HP huruf, no HP > 20 karakter, dan nama > 100 karakter ditolak dengan pesan jelas (HTTP 200, tanpa galat teknis).",Lulus,docs/uji/log/TC-14.txt,Skrip HTTP PHP cURL
+TC-15,2026-12-06,"Payload <script>alert('x')</script> di nama_pemesan dan kartu_ucapan tampil ter-escape di konfirmasi, detail admin, dan cek status.",Lulus,docs/uji/log/TC-15.txt,Verifikasi HTML ter-escape (&lt;script&gt;)
+TC-16,2026-12-06,"Input ' OR '1'='1 di nama_pemesan tersimpan sebagai teks biasa tanpa galat SQL.",Lulus,docs/uji/log/TC-16.txt,Skrip HTTP PHP cURL + PDO
+TC-17,2026-12-06,"3 kombinasi (bunga tanpa komponen 210rb/105rb, bunga+komponen 295rb/147.5rb, uang+nominal 260rb/130rb) sesuai hitungan manual.",Lulus,docs/uji/log/TC-17.txt,Skrip HTTP PHP cURL + PDO
+TC-18,2026-12-06,"Manipulasi POST total_harga=1000 dan jumlah_dp=500 diabaikan; DB menyimpan hitungan server (210000 dan 105000).",Lulus,docs/uji/log/TC-18.txt,Skrip HTTP PHP cURL + PDO
+TC-19,2026-12-06,"5 pesanan pada tanggal uji diterima, pesanan ke-6 ditolak dengan saran tanggal lain, dan tanggal saran dapat dipakai memesan.",Lulus,docs/uji/log/TC-19.txt,Tanggal uji H+14 dan saran H+15
+TC-20,2026-12-06,"Setelah 1 pesanan dibatalkan lewat admin (status=dibatalkan), pesanan baru pada tanggal tersebut kembali diterima.",Lulus,docs/uji/log/TC-20.txt,Menggunakan akun sementara uji_agen
+TC-21,2026-12-06,"Setelah perbaikan public/pesan.php (unset csrf_token_pesan & disable tombol submit): refresh (GET) dan POST ganda cepat dengan token sama ditolak, tidak ada pesanan ganda.",Lulus,docs/uji/log/TC-21.txt,Diperbaiki & diuji ulang (sebelumnya Gagal)
+TC-22,2026-12-06,"5 pesanan berturut-turut menghasilkan 5 nomor unik berformat BKT-YYYYMMDD-XXXX.",Lulus,docs/uji/log/TC-22.txt,Skrip HTTP PHP cURL + PDO
+TC-23,2026-12-06,"Baris tabel pesanan dan detail_pesanan sesuai input, DP=50%, batas_bayar 24 jam, status menunggu_pembayaran.",Lulus,docs/uji/log/TC-23.txt,Verifikasi DB via PDO
+TC-24,2026-12-06,"Saat persen_dp=30 dan batas_bayar_jam=12, pesanan baru memakai DP 30% (63000/210000) dan batas bayar 12 jam; nilai dikembalikan ke 50 & 24.",Lulus,docs/uji/log/TC-24.txt,Nilai pengaturan dikembalikan & dicek SELECT
+TC-25,2026-12-06,"Cek status dengan nomor valid dan 4 digit HP benar menampilkan status label Indonesia, tanggal pengerjaan, total, dan DP.",Lulus,docs/uji/log/TC-25.txt,Skrip HTTP PHP cURL
+TC-26,2026-12-06,"Nomor benar dengan 4 digit HP salah menampilkan pesan umum 'Pesanan tidak ditemukan.'.",Lulus,docs/uji/log/TC-26.txt,Skrip HTTP PHP cURL
+TC-27,2026-12-06,"Nomor tidak ada menampilkan pesan yang SAMA persis dengan TC-26 ('Pesanan tidak ditemukan.').",Lulus,docs/uji/log/TC-27.txt,Skrip HTTP PHP cURL
+TC-28,2026-12-06,"Alamat, no HP lengkap, nama penerima, dan isi kartu ucapan tidak tampil pada hasil cek status.",Lulus,docs/uji/log/TC-28.txt,Skrip HTTP PHP cURL
+TC-29,2026-12-06,"Input ' OR 1=1 -- di cek_status.php ditolak aman tanpa galat SQL.",Lulus,docs/uji/log/TC-29.txt,Skrip HTTP PHP cURL
+TC-30,2026-12-06,"Input nomor huruf kecil dan spasi di awal/akhir tetap dinormalisasi dan ditemukan.",Lulus,docs/uji/log/TC-30.txt,Skrip HTTP PHP cURL
+TC-31,2026-12-06,"Setelah 5 kali gagal, percobaan ke-6 dibatasi ('Terlalu banyak percobaan yang gagal.'); sesi baru (simulasi Incognito) me-reset hitungan per sesi.",Lulus,docs/uji/log/TC-31.txt,Keterbatasan rate-limit per sesi dicatat
+TC-53,2026-12-06,"Saat kuota_harian=2, 2 pesanan diterima dan ke-3 ditolak penuh; nilai dikembalikan ke 5.",Lulus,docs/uji/log/TC-53.txt,Nilai pengaturan dikembalikan & dicek SELECT
+TC-32,2026-12-06,"Login admin dengan username uji_agen dan kata sandi valid berhasil redirect 302 ke dasbor admin/index.php (HTTP 200).",Lulus,docs/uji/log/TC-32.txt,Menggunakan akun sementara uji_agen
+TC-33,2026-12-06,"Username benar+sandi salah dan username tidak ada menampilkan pesan galat umum yang sama persis ('Username atau kata sandi salah.').",Lulus,docs/uji/log/TC-33.txt,Skrip HTTP PHP cURL
+TC-34,2026-12-06,"Tanpa login, admin/index.php, admin/pesanan.php, dan admin/detail_pesanan.php?id=1 semuanya mengembalikan 302 Location ke login.php tanpa bocor isi.",Lulus,docs/uji/log/TC-34.txt,Skrip HTTP PHP cURL (followLocation=false)
+TC-35,2026-12-06,"Header Cache-Control berisi no-store; setelah POST logout.php, akses ulang admin/index.php dialihkan 302 ke login.php.",Lulus,docs/uji/log/TC-35.txt,Simulasi tombol Keluar (POST + csrf_token_logout)
+TC-36,2026-12-06,"Setelah 5 kali gagal login, pengiriman kata sandi yang benar pada percobaan berikutnya tetap ditolak di server.",Lulus,docs/uji/log/TC-36.txt,Simulasi hapus atribut disabled
+TC-37,2026-12-06,"Set-Cookie PHPSESSID berubah setelah login; atribut HttpOnly dan SameSite=Strict terpasang.",Lulus,docs/uji/log/TC-37.txt,Diperiksa dari header Set-Cookie
+TC-39,2026-12-06,"Jumlah baris di admin/pesanan.php (8) sama dengan SELECT COUNT(*) FROM pesanan (8), pesanan terbaru di atas.",Lulus,docs/uji/log/TC-39.txt,Skrip HTTP PHP cURL + PDO
+TC-40,2026-12-06,"Setelah perbaikan admin/index.php & fungsi_admin_pesanan.php: filter 7 status, filter tanggal, serta pencarian nomor/nama (ketemu tepat & tanpa hasil) seluruhnya berfungsi.",Lulus,docs/uji/log/TC-40.txt,Diperbaiki & diuji ulang (sebelumnya Gagal)
+TC-41,2026-12-06,"Halaman detail_pesanan.php?id=... menampilkan data penerima, alamat, komponen, total harga, DP, dan status dengan benar.",Lulus,docs/uji/log/TC-41.txt,Skrip HTTP PHP cURL
+TC-42,2026-12-06,"Konfirmasi DP mengubah dp_terverifikasi=1 dan status=dikonfirmasi; cek_status.php langsung menampilkan 'Dikonfirmasi'.",Lulus,docs/uji/log/TC-42.txt,Skrip HTTP PHP cURL + PDO
+TC-43,2026-12-06,"Konfirmasi DP pada pesanan berstatus dibatalkan dan kedaluwarsa ditolak; dp_terverifikasi tetap 0 dan status tidak berubah.",Lulus,docs/uji/log/TC-43.txt,Skrip HTTP PHP cURL + PDO
+TC-44,2026-12-06,"Ubah status berurutan dikonfirmasi -> diproses -> siap -> selesai berhasil dan langsung terlihat pada cek_status.php.",Lulus,docs/uji/log/TC-44.txt,Skrip HTTP PHP cURL + PDO
+TC-45,2026-12-06,"Lompat status (menunggu_pembayaran -> selesai) dan mundur (selesai -> diproses) keduanya ditolak di server.",Lulus,docs/uji/log/TC-45.txt,Skrip HTTP PHP cURL + PDO
+TC-46,2026-12-06,"POST konfirmasi DP dengan CSRF palsu dan ubah status dengan CSRF kosong ditolak; status pesanan tidak berubah.",Lulus,docs/uji/log/TC-46.txt,Skrip HTTP PHP cURL + PDO
+TC-47,2026-12-06,"Akses admin/detail_pesanan.php?id=999999 dan ?id=abc menampilkan pesan tidak ditemukan yang rapi (HTTP 200, tanpa galat teknis).",Lulus,docs/uji/log/TC-47.txt,Skrip HTTP PHP cURL
+TC-48,2026-12-06,"3 percobaan tangkapan layar 360 px via Chrome headless CLI di Windows menghasilkan viewport terpotong kanan akibat batas lebar minimum jendela Chrome desktop; belum mencakup halaman admin ber-sesi.",Tidak diuji agen,docs/uji/log/TC-48.txt,Perlu manual (F12 Device Toolbar 360 px)
+TC-49,2026-12-06,"Belum dijalankan pada peramban Firefox.",Tidak diuji agen,docs/uji/log/TC-49.txt,Perlu uji manual lintas peramban (Chrome, Edge, Firefox)
+TC-50,2026-12-06,"5x GET index.php via cURL rata-rata 2.86 ms (maks 4.06 ms, < 3000 ms); 5x hitung_harga_pesanan() rata-rata 1 ms (maks 1.43 ms, < 1000 ms).",Lulus,docs/uji/log/TC-50.txt,Diukur via cURL HTTP + PHP CLI (tidak termasuk aset eksternal di F12 Network)
+TC-51,2026-12-06,"Belum dijalankan karena membutuhkan 3 partisipan manusia sungguhan.",Tidak diuji agen,docs/uji/log/TC-51.txt,Perlu uji usability manual dengan 3 orang

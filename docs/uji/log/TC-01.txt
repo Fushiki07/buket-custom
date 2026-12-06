@@ -1,0 +1,7 @@
+GET /public/katalog.php => HTTP 200
+Produk aktif di DB: 10
+ID produk unik di tautan pesan.php?produk=: 1,2,4,5,6,7,3,9,10,11 (jumlah: 10)
+Semua nama produk aktif tampil: YA
+Produk nonaktif tampil: TIDAK
+Penanda gambar/img atau placeholder ada: TIDAK
+

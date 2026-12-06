@@ -1,0 +1,6 @@
+TC-48: Uji responsif lebar 360 px
+Percobaan 1: chrome.exe --headless=new --window-size=360,800 --screenshot=... => gagal menghasilkan file (tanpa --user-data-dir).
+Percobaan 2: dengan --user-data-dir dan Start-Process -Wait => file 360x800 terbentuk, namun Chrome desktop headless di Windows memiliki minimum window width sehingga hasil render terpotong di sisi kanan (bahkan pada admin/login.php).
+Percobaan 3: dengan --force-device-scale-factor=1 => hasil render tetap terpotong di sisi kanan.
+Sesuai aturan uji (jika 3 percobaan membuat lebar 360 px gagal, tandai "Perlu manual"), TC-48 ditandai Tidak diuji agen (Perlu manual).
+Tangkapan layar percobaan tersimpan di docs/uji/bukti/*_360.png.
