@@ -247,15 +247,22 @@ function simpan_pesanan(PDO $pdo, array $data): array
                 ->modify("+{$batas_bayar_jam} hours")
                 ->format('Y-m-d H:i:s');
 
+            $id_pelanggan = null;
+            if (!empty($data['id_pelanggan'])) {
+                $id_pelanggan = (int) $data['id_pelanggan'];
+            } elseif (!empty($_SESSION['id_pelanggan'])) {
+                $id_pelanggan = (int) $_SESSION['id_pelanggan'];
+            }
+
             $stmt_pesanan = $pdo->prepare(
                 "INSERT INTO pesanan
-                    (nomor_pesanan, id_produk, nama_pemesan, no_hp, nama_penerima,
+                    (nomor_pesanan, id_pelanggan, id_produk, nama_pemesan, no_hp, nama_penerima,
                      metode, alamat, tanggal_pengerjaan, nominal_uang,
                      kartu_ucapan, catatan,
                      biaya_kemasan, total_harga, jumlah_dp, batas_bayar,
                      status, dp_terverifikasi)
                  VALUES
-                    (?, ?, ?, ?, ?,
+                    (?, ?, ?, ?, ?, ?,
                      ?, ?, ?, ?,
                      ?, ?,
                      ?, ?, ?, ?,
@@ -271,6 +278,7 @@ function simpan_pesanan(PDO $pdo, array $data): array
                 try {
                     $stmt_pesanan->execute([
                         $nomor_pesanan,
+                        $id_pelanggan,
                         $rincian['id_produk'],
                         $nama_pemesan,
                         $no_hp,

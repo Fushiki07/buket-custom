@@ -155,16 +155,46 @@ $produk_contoh_b = [
             <!-- Grid 3 Kolom Desktop / 2 Kolom Mobile -->
             <div class="grid-produk-b">
                 <?php foreach ($produk_contoh_b as $produk): ?>
+                    <?php
+                        $folder_gambar_index = 'assets/img/produk/';
+                        $nama_p = (string) ($produk['nama'] ?? '');
+                        $url_gambar_index = null;
+                        if ($nama_p !== '') {
+                            $pola_a = trim($nama_p);
+                            $pola_b = strtolower(trim(preg_replace('/[^A-Za-z0-9]+/', '-', $nama_p), '-'));
+                            $kandidat_pola = array_unique([$pola_a, $pola_b]);
+                            $ekstensi = ['.jpg', '.jpeg', '.png', '.webp'];
+                            foreach ($kandidat_pola as $pola) {
+                                if ($pola === '') continue;
+                                foreach ($ekstensi as $ext) {
+                                    $nama_cand = basename($pola . $ext);
+                                    if (preg_match('/^[A-Za-z0-9._ -]+$/', $nama_cand)) {
+                                        if (is_file(__DIR__ . '/../' . $folder_gambar_index . $nama_cand)) {
+                                            $url_gambar_index = $akar . $folder_gambar_index . $nama_cand;
+                                            break 2;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ?>
                     <article class="kartu-produk-b">
                         <!-- Bingkai Gambar Bersudut Lengkung Halus -->
                         <div class="bingkai-produk-b">
-                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#B46A72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.75; margin-bottom: 6px;">
-                                <path d="M12 2a5 5 0 0 1 5 5c0 3-5 9-5 9s-5-6-5-9a5 5 0 0 1 5-5z"></path>
-                                <circle cx="12" cy="7" r="1.8"></circle>
-                                <path d="M12 16v6"></path>
-                                <path d="M9 19c1.5.5 4.5.5 6 0"></path>
-                            </svg>
-                            <span style="font-size: 0.74rem; color: #6e7a87; font-weight: 500;">Foto produk menyusul</span>
+                            <?php if ($url_gambar_index !== null): ?>
+                                <img src="<?= htmlspecialchars($url_gambar_index, ENT_QUOTES, 'UTF-8') ?>"
+                                     alt="<?= htmlspecialchars($nama_p, ENT_QUOTES, 'UTF-8') ?>"
+                                     loading="lazy"
+                                     style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-kartu, 12px);">
+                            <?php else: ?>
+                                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#B46A72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.75; margin-bottom: 6px;">
+                                    <path d="M12 2a5 5 0 0 1 5 5c0 3-5 9-5 9s-5-6-5-9a5 5 0 0 1 5-5z"></path>
+                                    <circle cx="12" cy="7" r="1.8"></circle>
+                                    <path d="M12 16v6"></path>
+                                    <path d="M9 19c1.5.5 4.5.5 6 0"></path>
+                                </svg>
+                                <span style="font-size: 0.74rem; color: #6e7a87; font-weight: 500;">Foto produk menyusul</span>
+                            <?php endif; ?>
                         </div>
 
                         <!-- Keterangan Produk -->

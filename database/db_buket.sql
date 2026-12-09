@@ -9,6 +9,15 @@ CREATE TABLE admin (
   dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+CREATE TABLE pelanggan (
+  id_pelanggan INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  no_hp VARCHAR(20) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
 CREATE TABLE produk (
   id_produk INT AUTO_INCREMENT PRIMARY KEY,
   nama VARCHAR(100) NOT NULL,
@@ -30,6 +39,7 @@ CREATE TABLE komponen (
 CREATE TABLE pesanan (
   id_pesanan INT AUTO_INCREMENT PRIMARY KEY,
   nomor_pesanan VARCHAR(30) NOT NULL UNIQUE,
+  id_pelanggan INT NULL,
   id_produk INT NULL,
   nama_pemesan VARCHAR(100) NOT NULL,
   no_hp VARCHAR(20) NOT NULL,
@@ -51,7 +61,9 @@ CREATE TABLE pesanan (
   dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   diperbarui_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                   ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (id_pelanggan) REFERENCES pelanggan(id_pelanggan) ON DELETE SET NULL,
   FOREIGN KEY (id_produk) REFERENCES produk(id_produk) ON DELETE SET NULL,
+  INDEX idx_pelanggan (id_pelanggan),
   INDEX idx_tanggal (tanggal_pengerjaan),
   INDEX idx_status (status)
 ) ENGINE=InnoDB;
