@@ -1,0 +1,4 @@
+uang_negatif => ditolak=YA
+uang_nol => ditolak=YA
+bunga_nominal => ditolak=YA
+

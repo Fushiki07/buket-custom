@@ -1,0 +1,4 @@
+hp_huruf => HTTP 200, ditolak=YA, noFatal=YA
+hp_gt20 => HTTP 200, ditolak=YA, noFatal=YA
+nama_gt100 => HTTP 200, ditolak=YA, noFatal=YA
+

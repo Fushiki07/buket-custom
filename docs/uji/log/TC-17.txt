@@ -1,0 +1,4 @@
+Kombinasi 1: total=210000 (exp 210000), dp=105000 (exp 105000)
+Kombinasi 2: total=295000 (exp 295000), dp=147500 (exp 147500)
+Kombinasi 3: total=260000 (exp 260000), dp=130000 (exp 130000)
+

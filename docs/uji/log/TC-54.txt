@@ -1,0 +1,62 @@
+﻿=== SEBELUM RUN 1 ===
+PESANAN_COUNT=8
+=== RUN 1: php database/uji_harga.php ===
+====================================================================
+   PENGUJIAN FITUR PERHITUNGAN HARGA (KF-05) - BUKET CUSTOM
+====================================================================
+
+[OK] Seluruh data prasyarat dasar terverifikasi pada basis data.
+
+[LULUS] Kasus 1: Buket Bunga Normal                      (Total: Rp270.000, DP: Rp135.000)
+[LULUS] Kasus 2: Buket Uang Normal                       (Total: Rp335.000, DP: Rp167.500)
+[LULUS] Kasus 3: Tanpa Komponen Tambahan                 (Total: Rp210.000, DP: Rp105.000)
+[LULUS] Kasus 4 (a): Kombinasi Lengkap 4 Tipe            (Total: Rp350.000, DP: Rp175.000, 4 baris)
+[LULUS] Kasus 5 (b): Batas Jumlah Komponen 1 & 20        (Jml 1: Rp275.000, Jml 20: Rp560.000)
+[LULUS] Kasus 6 (c): Dua Ukuran Ditolak                  (Pesanan hanya boleh memilih maksimal 1 komponen ukuran.)
+[LULUS] Kasus 7 (d): Komponen Kembar Ditolak             (Komponen tidak boleh dipilih lebih dari satu kali dalam satu pesanan.)
+[LULUS] Kasus 8 (e): Pengaturan Dinamis (15rb, 30%)      (Total: Rp235.000, DP: Rp70.500)
+[LULUS] Kasus 9 (f): Pengaturan Hilang Ditolak           (Pengaturan 'kunci_palsu_tidak_ada' tidak ditemukan pada basis data.)
+[LULUS] Kasus 10 (g): Nominal 0 Buket Uang Ditolak       (Nominal uang untuk buket uang wajib lebih dari 0.)
+[LULUS] Kasus 11: Nominal Negatif Ditolak                (Nominal uang untuk buket uang wajib lebih dari 0.)
+[LULUS] Kasus 12: Nominal pada Buket Bunga Ditolak       (Produk buket bunga tidak boleh memiliki nominal uang.)
+[LULUS] Kasus 13: Jumlah Komponen 0 & 21 Ditolak         (Jumlah 0 dan 21 berhasil dicegah)
+[LULUS] Kasus 14: Produk Nonaktif Ditolak                (Produk 'Buket Lavender Kering' sedang tidak aktif dan tidak dapat dipesan.)
+[LULUS] Kasus 15: Dua Pembungkus Ditolak                 (Pesanan hanya boleh memilih maksimal 1 komponen pembungkus.)
+[LULUS] Kasus 16: Pembulatan Integer Half-Up             (175.725@50%->87.863, 101@33%->33, 103@33%->34)
+
+--------------------------------------------------------------------
+REKAPITULASI PENGUJIAN: Total 16 LULUS, 0 GAGAL dari 16 skenario.
+--------------------------------------------------------------------
+STATUS: SELURUH PENGUJIAN YANG DIJALANKAN BERHASIL LULUS.
+=== ANTARA RUN 1 & 2 ===
+PESANAN_COUNT=8
+=== RUN 2: php database/uji_harga.php ===
+====================================================================
+   PENGUJIAN FITUR PERHITUNGAN HARGA (KF-05) - BUKET CUSTOM
+====================================================================
+
+[OK] Seluruh data prasyarat dasar terverifikasi pada basis data.
+
+[LULUS] Kasus 1: Buket Bunga Normal                      (Total: Rp270.000, DP: Rp135.000)
+[LULUS] Kasus 2: Buket Uang Normal                       (Total: Rp335.000, DP: Rp167.500)
+[LULUS] Kasus 3: Tanpa Komponen Tambahan                 (Total: Rp210.000, DP: Rp105.000)
+[LULUS] Kasus 4 (a): Kombinasi Lengkap 4 Tipe            (Total: Rp350.000, DP: Rp175.000, 4 baris)
+[LULUS] Kasus 5 (b): Batas Jumlah Komponen 1 & 20        (Jml 1: Rp275.000, Jml 20: Rp560.000)
+[LULUS] Kasus 6 (c): Dua Ukuran Ditolak                  (Pesanan hanya boleh memilih maksimal 1 komponen ukuran.)
+[LULUS] Kasus 7 (d): Komponen Kembar Ditolak             (Komponen tidak boleh dipilih lebih dari satu kali dalam satu pesanan.)
+[LULUS] Kasus 8 (e): Pengaturan Dinamis (15rb, 30%)      (Total: Rp235.000, DP: Rp70.500)
+[LULUS] Kasus 9 (f): Pengaturan Hilang Ditolak           (Pengaturan 'kunci_palsu_tidak_ada' tidak ditemukan pada basis data.)
+[LULUS] Kasus 10 (g): Nominal 0 Buket Uang Ditolak       (Nominal uang untuk buket uang wajib lebih dari 0.)
+[LULUS] Kasus 11: Nominal Negatif Ditolak                (Nominal uang untuk buket uang wajib lebih dari 0.)
+[LULUS] Kasus 12: Nominal pada Buket Bunga Ditolak       (Produk buket bunga tidak boleh memiliki nominal uang.)
+[LULUS] Kasus 13: Jumlah Komponen 0 & 21 Ditolak         (Jumlah 0 dan 21 berhasil dicegah)
+[LULUS] Kasus 14: Produk Nonaktif Ditolak                (Produk 'Buket Lavender Kering' sedang tidak aktif dan tidak dapat dipesan.)
+[LULUS] Kasus 15: Dua Pembungkus Ditolak                 (Pesanan hanya boleh memilih maksimal 1 komponen pembungkus.)
+[LULUS] Kasus 16: Pembulatan Integer Half-Up             (175.725@50%->87.863, 101@33%->33, 103@33%->34)
+
+--------------------------------------------------------------------
+REKAPITULASI PENGUJIAN: Total 16 LULUS, 0 GAGAL dari 16 skenario.
+--------------------------------------------------------------------
+STATUS: SELURUH PENGUJIAN YANG DIJALANKAN BERHASIL LULUS.
+=== SESUDAH RUN 2 ===
+PESANAN_COUNT=8

@@ -1,0 +1,110 @@
+﻿=== SEBELUM RUN 1 ===
+PESANAN_COUNT=8
+=== RUN 1: php database/uji_kuota.php ===
+========================================================
+  UJI KF-06: Kuota Harian & Validasi Tanggal
+  Hari ini (Asia/Jakarta): 2026-12-06
+========================================================
+
+[Prasyarat] Memeriksa lingkungan basis data...
+[Prasyarat] Semua prasyarat terpenuhi.
+
+[Transaksi] Dibuka. Semua perubahan akan di-ROLLBACK setelah uji.
+
+--- Grup 1: Fungsi sisa_kuota() ---
+  [LULUS] TC-Q01 — Kuota kosong di 2027-01-05
+         → sisa_kuota = 5, diharapkan 5
+  [LULUS] TC-Q02 — Kuota tersisa 1 di 2027-01-06 (4 dikonfirmasi)
+         → sisa_kuota = 1, diharapkan 1
+  [LULUS] TC-Q03 — Kuota penuh di 2027-01-07 (5 diproses)
+         → sisa=0 (diharapkan 0), boleh=false (diharapkan false), pesan: "Maaf, kuota untuk tanggal 2027-01-07 sudah penuh. Silakan pilih tanggal lain."
+  [LULUS] TC-Q04 — Dibatalkan+kedaluwarsa tidak dihitung di 2027-01-08
+         → sisa_kuota = 5, diharapkan 5 (5 dibatalkan + 2 kedaluwarsa dikecualikan)
+
+--- Grup 2: Fungsi periksa_tanggal_pesanan() ---
+  [LULUS] TC-Q05 — Tanggal lampau ditolak (2026-12-05)
+         → boleh=false, pesan: "Tanggal yang dipilih sudah lewat. Silakan pilih tanggal hari ini atau yang akan datang."
+  [LULUS] TC-Q06 — Hari ini ditolak karena lead time (2026-12-06)
+         → boleh=false, pesan: "Pesanan harus dibuat minimal 3 hari sebelum tanggal pengerjaan. Tanggal paling cepat yang dapat dipilih adalah 2026-12-09."
+  [LULUS] TC-Q07 — Tepat batas lead time H+3 boleh (2026-12-09)
+         → boleh=true, pesan: "Tanggal tersedia."
+  [LULUS] TC-Q08 — Sehari sebelum batas lead time ditolak (2026-12-08)
+         → boleh=false, pesan: "Pesanan harus dibuat minimal 3 hari sebelum tanggal pengerjaan. Tanggal paling cepat yang dapat dipilih adalah 2026-12-09."
+  [LULUS] TC-Q09 — Format tanggal salah ditolak ('26-11-2026')
+         → boleh=false, pesan: "Format tanggal tidak valid. Gunakan format YYYY-MM-DD (contoh: 2026-12-05)."
+
+--- Grup 3: Nilai pengaturan dinamis ---
+  [LULUS] TC-Q10 — kuota_harian diubah ke 2 lewat pengaturan → TGL_06 penuh
+         → sisa=0 (diharapkan 0), boleh=false (diharapkan false)
+  [LULUS] TC-Q11 — Kunci 'kuota_harian' hilang → GalatKuota
+         → GalatKuota ditangkap: "Pengaturan 'kuota_harian' tidak ditemukan pada basis data."
+
+--- Grup 4: Fungsi tanggal_alternatif() ---
+  [LULUS] TC-Q12 — tanggal_alternatif melewati 2026-12-09 (penuh) → 2026-12-10
+         → hasil: [2026-12-10], diharapkan [2026-12-10]
+
+[Transaksi] ROLLBACK dijalankan. Basis data tidak berubah.
+
+========================================================
+  RINGKASAN HASIL UJI KF-06
+========================================================
+  Total kasus : 12
+  Lulus       : 12
+  Gagal       : 0
+========================================================
+=== ANTARA RUN 1 & 2 ===
+PESANAN_COUNT=8
+=== RUN 2: php database/uji_kuota.php ===
+========================================================
+  UJI KF-06: Kuota Harian & Validasi Tanggal
+  Hari ini (Asia/Jakarta): 2026-12-06
+========================================================
+
+[Prasyarat] Memeriksa lingkungan basis data...
+[Prasyarat] Semua prasyarat terpenuhi.
+
+[Transaksi] Dibuka. Semua perubahan akan di-ROLLBACK setelah uji.
+
+--- Grup 1: Fungsi sisa_kuota() ---
+  [LULUS] TC-Q01 — Kuota kosong di 2027-01-05
+         → sisa_kuota = 5, diharapkan 5
+  [LULUS] TC-Q02 — Kuota tersisa 1 di 2027-01-06 (4 dikonfirmasi)
+         → sisa_kuota = 1, diharapkan 1
+  [LULUS] TC-Q03 — Kuota penuh di 2027-01-07 (5 diproses)
+         → sisa=0 (diharapkan 0), boleh=false (diharapkan false), pesan: "Maaf, kuota untuk tanggal 2027-01-07 sudah penuh. Silakan pilih tanggal lain."
+  [LULUS] TC-Q04 — Dibatalkan+kedaluwarsa tidak dihitung di 2027-01-08
+         → sisa_kuota = 5, diharapkan 5 (5 dibatalkan + 2 kedaluwarsa dikecualikan)
+
+--- Grup 2: Fungsi periksa_tanggal_pesanan() ---
+  [LULUS] TC-Q05 — Tanggal lampau ditolak (2026-12-05)
+         → boleh=false, pesan: "Tanggal yang dipilih sudah lewat. Silakan pilih tanggal hari ini atau yang akan datang."
+  [LULUS] TC-Q06 — Hari ini ditolak karena lead time (2026-12-06)
+         → boleh=false, pesan: "Pesanan harus dibuat minimal 3 hari sebelum tanggal pengerjaan. Tanggal paling cepat yang dapat dipilih adalah 2026-12-09."
+  [LULUS] TC-Q07 — Tepat batas lead time H+3 boleh (2026-12-09)
+         → boleh=true, pesan: "Tanggal tersedia."
+  [LULUS] TC-Q08 — Sehari sebelum batas lead time ditolak (2026-12-08)
+         → boleh=false, pesan: "Pesanan harus dibuat minimal 3 hari sebelum tanggal pengerjaan. Tanggal paling cepat yang dapat dipilih adalah 2026-12-09."
+  [LULUS] TC-Q09 — Format tanggal salah ditolak ('26-11-2026')
+         → boleh=false, pesan: "Format tanggal tidak valid. Gunakan format YYYY-MM-DD (contoh: 2026-12-05)."
+
+--- Grup 3: Nilai pengaturan dinamis ---
+  [LULUS] TC-Q10 — kuota_harian diubah ke 2 lewat pengaturan → TGL_06 penuh
+         → sisa=0 (diharapkan 0), boleh=false (diharapkan false)
+  [LULUS] TC-Q11 — Kunci 'kuota_harian' hilang → GalatKuota
+         → GalatKuota ditangkap: "Pengaturan 'kuota_harian' tidak ditemukan pada basis data."
+
+--- Grup 4: Fungsi tanggal_alternatif() ---
+  [LULUS] TC-Q12 — tanggal_alternatif melewati 2026-12-09 (penuh) → 2026-12-10
+         → hasil: [2026-12-10], diharapkan [2026-12-10]
+
+[Transaksi] ROLLBACK dijalankan. Basis data tidak berubah.
+
+========================================================
+  RINGKASAN HASIL UJI KF-06
+========================================================
+  Total kasus : 12
+  Lulus       : 12
+  Gagal       : 0
+========================================================
+=== SESUDAH RUN 2 ===
+PESANAN_COUNT=8

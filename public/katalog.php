@@ -47,20 +47,45 @@ function ringkas_teks_katalog(string $teks, int $batas): string
  * Mengembalikan alamat gambar produk jika file-nya benar-benar ada,
  * atau null jika kosong/tidak ditemukan (nanti dipakai placeholder).
  */
-function alamat_gambar_katalog(?string $nama_file, string $folder, string $akar_url): ?string
+function alamat_gambar_katalog(?string $nama_file, string $folder, string $akar_url, ?string $nama_produk = null): ?string
 {
-    if ($nama_file === null || $nama_file === '') {
-        return null;
+    // 1. Cek jika kolom produk.gambar di database terisi
+    if ($nama_file !== null && trim($nama_file) !== '') {
+        $nama_file_clean = basename(trim($nama_file));
+        if (preg_match('/^[A-Za-z0-9._ -]+$/', $nama_file_clean)) {
+            $lokasi_fisik = __DIR__ . '/../' . $folder . $nama_file_clean;
+            if (is_file($lokasi_fisik)) {
+                return $akar_url . $folder . $nama_file_clean;
+            }
+        }
     }
-    $nama_file = basename($nama_file);
-    if (!preg_match('/^[A-Za-z0-9._-]+$/', $nama_file)) {
-        return null;
+
+    // 2. Pencarian otomatis berdasarkan judul produk ($nama_produk)
+    if ($nama_produk !== null && trim($nama_produk) !== '') {
+        $nama_bersih = trim($nama_produk);
+        $pola_a = $nama_bersih;
+        $pola_b = strtolower(trim(preg_replace('/[^A-Za-z0-9]+/', '-', $nama_bersih), '-'));
+
+        $kandidat_pola = array_unique([$pola_a, $pola_b]);
+        $ekstensi = ['.jpg', '.jpeg', '.png', '.webp'];
+
+        foreach ($kandidat_pola as $pola) {
+            if ($pola === '') {
+                continue;
+            }
+            foreach ($ekstensi as $ext) {
+                $nama_kandidat = basename($pola . $ext);
+                if (preg_match('/^[A-Za-z0-9._ -]+$/', $nama_kandidat)) {
+                    $lokasi_fisik = __DIR__ . '/../' . $folder . $nama_kandidat;
+                    if (is_file($lokasi_fisik)) {
+                        return $akar_url . $folder . $nama_kandidat;
+                    }
+                }
+            }
+        }
     }
-    $lokasi_fisik = __DIR__ . '/../' . $folder . $nama_file;
-    if (!is_file($lokasi_fisik)) {
-        return null;
-    }
-    return $akar_url . $folder . $nama_file;
+
+    return null;
 }
 
 // Baca filter dari alamat (hanya nilai yang ada di daftar putih).
@@ -281,7 +306,7 @@ require_once __DIR__ . '/../includes/header_publik.php';
                         $ringkasan  = $deskripsi !== ''
                             ? ringkas_teks_katalog($deskripsi, 110)
                             : 'Buket ini bisa disesuaikan dengan keinginan Anda.';
-                        $url_gambar = alamat_gambar_katalog($p['gambar'] ?? null, $folder_gambar, $akar);
+                        $url_gambar = alamat_gambar_katalog($p['gambar'] ?? null, $folder_gambar, $akar, $p['nama'] ?? null);
                     ?>
                     <article class="kartu kat-kartu">
                         <div class="kat-gambar">

@@ -1,0 +1,2 @@
+Setelah konfirmasi_dp => status=dikonfirmasi, dp_terverifikasi=1
+Cek status pelanggan tampil 'Dikonfirmasi'=YA

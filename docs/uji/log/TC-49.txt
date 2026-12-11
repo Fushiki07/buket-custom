@@ -1,0 +1,2 @@
+TC-49: Kompatibilitas lintas peramban (Chrome, Edge, Firefox)
+Tidak diuji agen: memerlukan pengujian interaktif pada peramban Firefox dan pencatatan versi peramban secara langsung.

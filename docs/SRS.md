@@ -5,7 +5,7 @@ Konteks: tugas mata kuliah Rekayasa Perangkat Lunak, Kelompok 2, model Prototypi
 Aplikasi web responsif. Backend PHP biasa, basis data MySQL, server lokal Laragon.
 
 ## Aktor
-- Pelanggan: TANPA AKUN. Memesan lewat formulir, melacak status lewat nomor pesanan.
+- Pelanggan: Dapat memesan tanpa akun (guest checkout) maupun mendaftar/masuk akun pelanggan untuk menyimpan dan melihat riwayat pesanan secara otomatis.
 - Admin/Pemilik: login (username + kata sandi ter-hash).
 - Sistem: validasi, hitung harga, cek kuota, buat nomor pesanan, tandai kedaluwarsa.
 
@@ -33,6 +33,7 @@ notifikasi WhatsApp, notifikasi email (hanya jika sempat), aplikasi mobile nativ
 | KF-14 | Admin | Mengelola katalog dan aturan usaha (harga, kuota, DP, batas bayar, kemasan) | Penting | Perubahan berlaku pada pesanan baru tanpa mengubah kode |
 | KF-15 | Sistem | Menandai pesanan lewat batas bayar sebagai kedaluwarsa dan melepas kuota | Penting | Pesanan tanpa DP setelah batas bayar berstatus kedaluwarsa; kuota kembali |
 | KF-16 | Admin | Rekap penjualan sederhana | Opsional | Jumlah dan total per periode sesuai data |
+| KF-17 | Pelanggan | Registrasi, login, dan riwayat pesanan pelanggan | Siklus 3 | Pelanggan dapat daftar/masuk dengan email & kata sandi, melihat daftar pesanannya tanpa menghafal nomor pesanan, serta tetap dapat memesan tanpa login |
 
 ## Kebutuhan nonfungsional
 | ID | Kebutuhan | Cara uji |

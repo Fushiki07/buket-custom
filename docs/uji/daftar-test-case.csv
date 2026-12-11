@@ -1,0 +1,61 @@
+﻿ID,Relasi,Area,Langkah uji,Hasil harapan
+TC-01,KF-01,Katalog,Buka [ALAMAT]/public/katalog.php.,"Semua produk aktif tampil dengan nama, gambar (atau penanda gambar), dan harga dasar."
+TC-02,KF-01,Katalog,Hitung produk di halaman. Di HeidiSQL/phpMyAdmin jalankan: SELECT COUNT(*) FROM produk WHERE aktif=1;,Jumlah di halaman sama dengan hasil query. Produk berstatus aktif=0 tidak tampil.
+TC-03,KF-01,Katalog,"Pilih tab/filter jenis Bunga lalu Uang (jika ada), lalu pilih Lihat semua.",Hanya produk jenis terpilih yang tampil; Lihat semua mengembalikan seluruh produk.
+TC-04,KF-01; KF-02,Katalog,Klik tombol pesan pada satu produk.,Pindah ke formulir pesan (pesan.php?produk=ID) dengan produk tadi sudah terpilih.
+TC-05,KNF-03,Navigasi,"Dari index.php klik setiap menu di header (Beranda, Katalog, Cara Pesan, Cek Status) dan setiap tombol besar di isi halaman. Ulangi dari tiap halaman publik.","Semua tautan berpindah ke halaman yang benar, tidak ada tautan # atau 404. Header sama di semua halaman publik."
+TC-06,KF-07; AB-01; AB-02; AB-03; AB-04,Cara Pesan,"Buka cara_pesan.php. Bandingkan angka kuota, lead time, persen DP, dan batas bayar dengan isi tabel pengaturan.","Angka sama dengan basis data. Setelah salah satu nilai diubah di tabel pengaturan, halaman ikut berubah."
+TC-07,KF-02; KF-03; KF-07,Formulir pesan,"Pesan buket BUNGA: pilih satu produk, tambah 2 komponen, isi data valid, tanggal hari ini + 5, metode ambil, lalu kirim. Catat nomor pesanan.","Muncul halaman konfirmasi berisi nomor pesanan (BKT-YYYYMMDD-XXXX), total, DP 50%, dan batas bayar 24 jam."
+TC-08,KF-02; KF-05; AB-06,Formulir pesan,Pesan buket UANG dengan nominal Rp 200.000 dan satu komponen. Hitung total dengan tangan lebih dulu: harga dasar + komponen + 200.000 + biaya kemasan.,Total di layar sama persis dengan hitungan tangan. DP = 50% dari total.
+TC-09,KF-04,Formulir pesan,"Kosongkan setiap kolom wajib satu per satu, lalu kirim.",Ditolak dengan pesan jelas pada kolom terkait. Isian lain tidak hilang.
+TC-10,KF-04; AB-02,Formulir pesan,"Isi tanggal kemarin, lalu hari ini.",Ditolak dengan pesan yang menjelaskan aturan minimal H-3.
+TC-11,KF-04; AB-02,Formulir pesan,"Isi tanggal tepat hari ini + lead time (H-3), lalu satu hari lebih cepat dari itu.",Tanggal tepat batas diterima. Satu hari lebih cepat ditolak.
+TC-12,KF-04,Formulir pesan,"Buket uang: nominal negatif, lalu nominal 0. Buket bunga: isi nominal uang lebih dari 0.",Ketiganya ditolak dengan pesan jelas.
+TC-13,KF-04,Formulir pesan,"Pilih metode kirim, kosongkan alamat.",Ditolak; alamat wajib untuk metode kirim.
+TC-14,KF-04,Formulir pesan,"Isi no. HP dengan huruf, lalu lebih dari 20 karakter, lalu nama lebih dari 100 karakter.",Ditolak dengan pesan jelas. Tidak muncul pesan galat teknis atau halaman putih.
+TC-15,KNF-01; KNF-02,Formulir pesan,"Isi nama pemesan dan kartu ucapan dengan <script>alert('x')</script>. Kirim. Lihat halaman konfirmasi, detail pesanan di admin, dan cek status.","Teks tampil apa adanya sebagai teks. Tidak ada kotak peringatan, tidak ada galat."
+TC-16,KF-04; KNF-01,Formulir pesan,Isi nama dengan: ' OR '1'='1,Tersimpan sebagai teks biasa. Tidak ada galat SQL.
+TC-17,KF-05,Perhitungan harga,Hitung dengan tangan 3 kombinasi (bunga tanpa komponen; bunga dengan beberapa komponen; uang dengan nominal). Buat pesanannya dan bandingkan total dan DP.,Total dan DP sama persis pada ketiga kombinasi.
+TC-18,KF-05; KNF-01,Perhitungan harga,"Buka F12 > Elements. Ubah nilai harga atau total pada kolom tersembunyi formulir (jika ada), lalu kirim.","Total yang tersimpan di tabel pesanan tetap hasil hitungan server, bukan nilai yang diubah."
+TC-19,KF-06; AB-01,Kuota,Buat pesanan pada satu tanggal sampai kuota harian penuh (lihat nilai kuota_harian di pengaturan). Lalu coba satu pesanan lagi pada tanggal yang sama.,Pesanan berikutnya ditolak dan muncul saran tanggal lain. Tanggal saran bisa dipakai memesan.
+TC-20,KF-06; KF-12; AB-07,Kuota,"Lanjutan uji sebelumnya: batalkan satu pesanan pada tanggal itu lewat admin, lalu pesan lagi pada tanggal yang sama.",Pesanan baru diterima (kuota kembali karena pesanan dibatalkan tidak dihitung).
+TC-21,KF-07; KNF-06,Penyimpanan,"Kirim satu pesanan, lalu tekan F5 pada halaman hasil (kirim ulang) dan coba klik tombol kirim dua kali cepat. Hitung baris tabel pesanan.",Tidak terbentuk pesanan ganda. Tidak ada galat.
+TC-22,KF-07,Penyimpanan,Buat 5 pesanan berturut-turut. Catat nomor pesanan.,Semua nomor berbeda dan berformat BKT-YYYYMMDD-XXXX.
+TC-23,KF-03; KF-07; KNF-06,Basis data,"Setelah uji pesan bunga, buka tabel pesanan dan detail_pesanan di HeidiSQL/phpMyAdmin.","Satu baris pesanan dengan semua kolom sesuai input, baris detail sesuai komponen, jumlah_dp = 50% total, batas_bayar sekitar 24 jam, status menunggu_pembayaran."
+TC-24,KNF-07; AB-03; AB-04,Pengaturan,Ubah persen_dp menjadi 30 dan batas_bayar_jam menjadi 12 di tabel pengaturan. Buat pesanan baru. Kembalikan nilai ke 50 dan 24 setelahnya.,DP dan batas bayar pesanan baru mengikuti nilai baru tanpa mengubah kode.
+TC-25,KF-08,Cek status,Di cek_status.php isi nomor pesanan dan 4 digit terakhir HP yang BENAR.,"Status terkini tampil dengan label bahasa Indonesia, beserta tanggal pengerjaan, total, dan DP."
+TC-26,KF-08; KNF-02,Cek status,"Nomor pesanan benar, 4 digit HP salah.",Pesan tidak ditemukan yang bersifat umum.
+TC-27,KF-08; KNF-02,Cek status,Nomor pesanan yang tidak ada.,Pesan SAMA persis dengan uji sebelumnya (tidak membocorkan mana yang salah).
+TC-28,KNF-02,Cek status,"Pada hasil cek status yang berhasil, periksa apakah alamat, no. HP lengkap, nama penerima, atau isi kartu ucapan tampil.",Data tersebut tidak tampil.
+TC-29,KNF-01,Cek status,Isi kolom nomor dengan: ' OR 1=1 --,Ditolak dengan aman. Tidak ada galat SQL.
+TC-30,KF-08,Cek status,Ketik nomor pesanan dengan huruf kecil dan spasi di depan.,Dinormalisasi dan tetap ditemukan (jika fitur ini ada).
+TC-31,KNF-02,Cek status,Gagal memasukkan data beberapa kali berturut-turut (lebih dari batas percobaan).,Muncul pembatasan percobaan. Catat juga apakah membuka jendela Incognito mengulang hitungan (keterbatasan yang harus ditulis di 7.3).
+TC-32,KF-09,Login admin,"Buka [ALAMAT]/admin/login.php, login dengan username dan kata sandi yang benar.",Masuk ke dasbor admin.
+TC-33,KF-09,Login admin,"Login dengan username benar tetapi kata sandi salah, lalu dengan username yang tidak ada.",Kedua kasus menampilkan pesan galat yang sama (umum).
+TC-34,KF-09; KNF-01,Login admin,"Di jendela Incognito, buka satu per satu: admin/index.php, admin/pesanan.php, admin/detail_pesanan.php?id=1.",Semuanya dialihkan ke halaman login; isi halaman admin tidak sempat tampil.
+TC-35,KF-09; KNF-01,Login admin,"Klik Keluar, lalu tekan tombol Kembali pada peramban.",Isi halaman admin tidak tampil (dialihkan atau diminta login).
+TC-36,KF-09; KNF-01,Login admin,"Gagal login 5 kali. Saat terkunci, hapus atribut disabled lewat F12, isi kata sandi yang benar, kirim.",Tetap ditolak (penguncian berlaku di server).
+TC-37,KF-09; KNF-01,Login admin,F12 > Application > Cookies. Catat PHPSESSID sebelum dan sesudah login; lihat kolom HttpOnly dan SameSite.,Nilai PHPSESSID berubah setelah login. HttpOnly tercentang dan SameSite terisi.
+TC-38,KNF-01,Basis data,Lihat kolom password_hash di tabel admin.,"Berisi hash acak yang panjang, bukan teks kata sandi asli."
+TC-39,KF-10,Daftar pesanan,Setelah login buka admin/pesanan.php. Bandingkan jumlah baris dengan SELECT COUNT(*) FROM pesanan;,"Semua pesanan tampil, yang terbaru di atas, jumlah sama dengan basis data."
+TC-40,KF-10,Daftar pesanan,Gunakan filter status (satu per satu dari 7 status) dan pencarian nomor atau nama. Coba pencarian tanpa hasil.,"Hasil sesuai filter. Tanpa hasil: pesan tidak ada data, bukan halaman kosong atau galat."
+TC-41,KF-10,Daftar pesanan,Klik tombol Detail pada satu baris.,"Membuka detail pesanan yang benar (data penerima, alamat, komponen, harga, DP, status)."
+TC-42,KF-11; AB-05; AB-10,Konfirmasi DP,"Pada pesanan menunggu pembayaran, klik konfirmasi DP. Lalu cek statusnya lewat halaman cek status pelanggan.",dp_terverifikasi menjadi 1 dan status menjadi dikonfirmasi. Pelanggan melihat status baru.
+TC-43,KF-11; AB-04,Konfirmasi DP,Coba konfirmasi DP pada pesanan berstatus dibatalkan atau kedaluwarsa.,Ditolak dengan pesan jelas.
+TC-44,KF-12; AB-07,Status pesanan,"Ubah status berurutan: dikonfirmasi, diproses, siap, selesai. Setiap perubahan cek di halaman cek status pelanggan.",Tiap perubahan berhasil dan langsung terlihat pelanggan.
+TC-45,KF-12; AB-07,Status pesanan,Coba melompat status (menunggu_pembayaran langsung ke selesai) dan mundur dari selesai.,Ditolak dengan pesan jelas.
+TC-46,KF-11; KF-12; KNF-01,Keamanan admin,"Di formulir konfirmasi dan ubah status, hapus atau ubah nilai token CSRF lewat F12, lalu kirim.",Ditolak dan status pesanan tidak berubah.
+TC-47,KF-10; KNF-02,Keamanan admin,Buka admin/detail_pesanan.php?id=999999 lalu ?id=abc (saat sudah login).,Pesan tidak ditemukan yang rapi. Tidak ada galat teknis atau data pesanan lain.
+TC-48,KNF-04,Responsif,"Untuk setiap halaman publik dan admin: F12, Ctrl+Shift+M, atur lebar 360 px.","Tidak ada geser horizontal, tombol dapat diklik, teks terbaca. Catat halaman yang bermasalah."
+TC-49,KNF-04,Kompatibilitas,"Ulangi alur pesan sampai nomor pesanan di Chrome, Edge, dan Firefox. Catat versi peramban.",Berjalan sama di ketiganya.
+TC-50,KNF-05,Kinerja,"F12 > Network, centang Disable cache. Muat index.php dan catat waktu Load. Ukur juga waktu perhitungan harga di formulir.","Halaman utama kurang dari 3 detik, perhitungan harga kurang dari 1 detik (catat angka aktual)."
+TC-51,KNF-03,Usability (simulasi),"Minta 3 orang yang belum pernah melihat aplikasi memesan buket tanpa dibantu. Catat waktu, hambatan, komentar. Tulis jelas bahwa ini simulasi, bukan UAT dengan pemilik usaha.",Semua sampai menerima nomor pesanan. Waktu dan kendala tercatat.
+TC-52,KNF-06,Integritas data,"Jalankan: SELECT nomor_pesanan, COUNT(*) FROM pesanan GROUP BY nomor_pesanan HAVING COUNT(*)>1;",Tidak ada baris hasil (tidak ada nomor ganda).
+TC-53,KNF-07,Pengaturan,Ubah kuota_harian menjadi 2 lewat basis data. Ulangi uji kuota.,Kuota baru langsung berlaku tanpa mengubah kode. Kembalikan nilai awal setelahnya.
+TC-54,KF-05,Skrip otomatis,"Terminal Laragon, folder proyek: php database/uji_harga.php","Semua kasus LULUS, Gagal 0."
+TC-55,KF-06,Skrip otomatis,php database/uji_kuota.php,"Semua kasus LULUS, Gagal 0. Jumlah baris tabel pesanan sebelum dan sesudah sama."
+TC-56,KF-07,Skrip otomatis,php database/uji_pesanan.php (jalankan dua kali berturut-turut),Semua kasus LULUS. Jumlah baris pesanan sebelum dan sesudah sama.
+TC-57,KF-08,Skrip otomatis,php database/uji_status.php,Semua kasus LULUS. Jumlah baris pesanan sebelum dan sesudah sama.
+TC-58,KF-11; KF-12,Skrip otomatis,php database/uji_admin_pesanan.php,Semua kasus LULUS. Jumlah baris pesanan sebelum dan sesudah sama.
+TC-59,KNF-01,Kualitas kode,"Terminal Laragon, folder proyek: for /r %f in (*.php) do php -l ""%f""",Setiap berkas menampilkan No syntax errors detected. Tidak ada Parse error.
+TC-60,KNF-01,Repositori,Buka repositori di GitHub. Telusuri folder config/ dan cari kata password.,config/config.php dan berkas rahasia tidak ada di repositori. Hanya config.example.php.

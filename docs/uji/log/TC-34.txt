@@ -1,0 +1,4 @@
+GET /admin/index.php => HTTP 302, Location=../admin/login.php, noLeak=YA
+GET /admin/pesanan.php => HTTP 302, Location=../admin/login.php, noLeak=YA
+GET /admin/detail_pesanan.php?id=1 => HTTP 302, Location=../admin/login.php, noLeak=YA
+

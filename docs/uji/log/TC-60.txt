@@ -1,0 +1,37 @@
+﻿=== git ls-files config/ ===
+config/config.example.php
+config/koneksi.php
+config/toko.php
+
+=== .gitignore ===
+config/config.php
+.env
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+.agents/ 
+
+=== git ls-files (cek config.php atau file rahasia) ===
+
+=== git grep -n -i password (pada file terlacak) ===
+.agents/rules/aturan-proyek.md:19:- Kata sandi memakai password_hash() dan password_verify(). Jangan simpan teks asli.
+.agents/skills/php-aman/SKILL.md:9:Login admin: ambil baris admin berdasarkan username, cek password_verify(), lalu session_regenerate_id(true) dan simpan id_admin di $_SESSION.
+.agents/workflows/keamanan.md:7:4. Periksa penyimpanan kata sandi memakai password_hash().
+AGENTS.md:22:- Kata sandi memakai password_hash() dan password_verify(). Jangan simpan teks asli.
+admin/login.php:12: * - password_verify() terhadap hash di tabel admin
+admin/login.php:90:            $password = $_POST['password'] ?? '';
+admin/login.php:92:            if ($username === '' || $password === '') {
+admin/login.php:100:                    'SELECT id_admin, username, password_hash FROM admin WHERE username = ? LIMIT 1'
+admin/login.php:105:                // 6. Verifikasi kata sandi dengan password_verify()
+admin/login.php:106:                if ($admin && password_verify($password, $admin['password_hash'])) {
+admin/login.php:357:                <label for="password">Kata Sandi</label>
+admin/login.php:359:                    type="password"
+admin/login.php:360:                    id="password"
+admin/login.php:361:                    name="password"
+admin/login.php:363:                    autocomplete="current-password"
+database/buat_admin.php:7:$password = trim(fgets(STDIN));
+database/buat_admin.php:8:if (strlen($password) < 8) { exit("Terlalu pendek.\n"); }
+database/buat_admin.php:10:$hash = password_hash($password, PASSWORD_DEFAULT);
+database/buat_admin.php:11:$stmt = $pdo->prepare('INSERT INTO admin (username, password_hash) VALUES (?, ?)');
+database/db_buket.sql:8:  password_hash VARCHAR(255) NOT NULL,

@@ -1,0 +1,82 @@
+﻿=== SEBELUM RUN 1 ===
+PESANAN_COUNT=8
+=== RUN 1: php database/uji_status.php ===
+========================================================
+  UJI KF-08: Cek Status Pesanan
+  Hari ini (Asia/Jakarta): 2026-12-06
+========================================================
+
+[Grup 1] Normalisasi nomor pesanan (normalisasi_nomor)
+  [LULUS] U1-01 — Huruf kecil dinormalisasi ke huruf besar
+  [LULUS] U1-02 — Spasi di awal/tengah/akhir dibuang dan dinormalisasi
+  [LULUS] U1-03 — Format salah ditolak (mengembalikan null)
+  [LULUS] U1-04 — Percobaan injeksi SQL ditolak pada normalisasi
+
+[Grup 2] Cek status pesanan dengan nomor dan 4 digit HP
+  [LULUS] U2-01 — Kasus benar (nomor valid + 4 digit HP cocok) ditemukan
+  [LULUS] U2-02 — Input nomor huruf kecil + spasi dinormalisasi dan tetap ditemukan
+
+[Grup 3] Penolakan seragam & perlindungan data sensitif (KNF-02)
+  [LULUS] U3-01 — 4 digit HP salah ditolak
+  [LULUS] U3-02 — Nomor pesanan tidak ada ditolak
+  [LULUS] U3-03 — Format nomor salah ditolak
+  [LULUS] U3-04 — Percobaan injeksi SQL (' OR 1=1 --) ditolak tanpa galat SQL
+  [LULUS] U3-05 — Hasil gagal IDENTIK untuk HP salah, nomor tidak ada, format salah, SQLi, dan HP bukan 4 digit
+  [LULUS] U3-06 — Data sensitif (alamat, no_hp, nama penerima, kartu_ucapan) TIDAK ada di hasil
+         → Kunci aktual: batas_bayar, dp_terverifikasi, jumlah_dp, metode, nomor_pesanan, ringkasan_komponen, status, tanggal_pengerjaan, total_harga
+
+[Grup 4] Ketujuh status AB-07 & visibilitas pesanan kedaluwarsa
+  [LULUS] U4-01 — Ketujuh status AB-07 tampil dengan label Indonesia yang benar
+  [LULUS] U4-02 — Pesanan berstatus kedaluwarsa tetap dapat dilihat oleh pelanggan
+
+[Grup 5] Pembatasan percobaan sederhana per sesi
+  [LULUS] U5-01 — Awal sesi diizinkan dengan sisa 5 percobaan
+  [LULUS] U5-02 — Setelah 5 kali gagal, sesi ditolak sementara (tunggu_detik > 0)
+  [LULUS] U5-03 — Setelah jendela waktu lewat, percobaan diizinkan kembali
+  [LULUS] U5-04 — Pencarian berhasil me-reset penghitung gagal menjadi 5 sisa percobaan
+
+========================================================
+  RINGKASAN: 18 lulus, 0 gagal
+========================================================
+=== ANTARA RUN 1 & 2 ===
+PESANAN_COUNT=8
+=== RUN 2: php database/uji_status.php ===
+========================================================
+  UJI KF-08: Cek Status Pesanan
+  Hari ini (Asia/Jakarta): 2026-12-06
+========================================================
+
+[Grup 1] Normalisasi nomor pesanan (normalisasi_nomor)
+  [LULUS] U1-01 — Huruf kecil dinormalisasi ke huruf besar
+  [LULUS] U1-02 — Spasi di awal/tengah/akhir dibuang dan dinormalisasi
+  [LULUS] U1-03 — Format salah ditolak (mengembalikan null)
+  [LULUS] U1-04 — Percobaan injeksi SQL ditolak pada normalisasi
+
+[Grup 2] Cek status pesanan dengan nomor dan 4 digit HP
+  [LULUS] U2-01 — Kasus benar (nomor valid + 4 digit HP cocok) ditemukan
+  [LULUS] U2-02 — Input nomor huruf kecil + spasi dinormalisasi dan tetap ditemukan
+
+[Grup 3] Penolakan seragam & perlindungan data sensitif (KNF-02)
+  [LULUS] U3-01 — 4 digit HP salah ditolak
+  [LULUS] U3-02 — Nomor pesanan tidak ada ditolak
+  [LULUS] U3-03 — Format nomor salah ditolak
+  [LULUS] U3-04 — Percobaan injeksi SQL (' OR 1=1 --) ditolak tanpa galat SQL
+  [LULUS] U3-05 — Hasil gagal IDENTIK untuk HP salah, nomor tidak ada, format salah, SQLi, dan HP bukan 4 digit
+  [LULUS] U3-06 — Data sensitif (alamat, no_hp, nama penerima, kartu_ucapan) TIDAK ada di hasil
+         → Kunci aktual: batas_bayar, dp_terverifikasi, jumlah_dp, metode, nomor_pesanan, ringkasan_komponen, status, tanggal_pengerjaan, total_harga
+
+[Grup 4] Ketujuh status AB-07 & visibilitas pesanan kedaluwarsa
+  [LULUS] U4-01 — Ketujuh status AB-07 tampil dengan label Indonesia yang benar
+  [LULUS] U4-02 — Pesanan berstatus kedaluwarsa tetap dapat dilihat oleh pelanggan
+
+[Grup 5] Pembatasan percobaan sederhana per sesi
+  [LULUS] U5-01 — Awal sesi diizinkan dengan sisa 5 percobaan
+  [LULUS] U5-02 — Setelah 5 kali gagal, sesi ditolak sementara (tunggu_detik > 0)
+  [LULUS] U5-03 — Setelah jendela waktu lewat, percobaan diizinkan kembali
+  [LULUS] U5-04 — Pencarian berhasil me-reset penghitung gagal menjadi 5 sisa percobaan
+
+========================================================
+  RINGKASAN: 18 lulus, 0 gagal
+========================================================
+=== SESUDAH RUN 2 ===
+PESANAN_COUNT=8

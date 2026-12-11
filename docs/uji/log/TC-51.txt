@@ -1,0 +1,2 @@
+TC-51: Usability (simulasi 3 orang)
+Tidak diuji agen: memerlukan 3 partisipan manusia sungguhan yang belum pernah melihat aplikasi.

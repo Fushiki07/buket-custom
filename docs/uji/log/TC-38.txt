@@ -1,0 +1,2 @@
+﻿Jumlah baris admin: 1
+id_admin=1, username=admin, panjang=60, prefix=$2y$10$, algo=bcrypt

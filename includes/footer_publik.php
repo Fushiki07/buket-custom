@@ -21,7 +21,6 @@ $alamat = $konfig_toko['alamat'] ?? 'Jl. Contoh Buket No. 123 (Data Contoh)';
                 <div class="footer-kolom">
                     <h3><?= htmlspecialchars($nama_toko, ENT_QUOTES, 'UTF-8') ?></h3>
                     <p><?= htmlspecialchars($konfig_toko['slogan'] ?? 'Pemesanan Buket Custom', ENT_QUOTES, 'UTF-8') ?></p>
-                    <p><em>*Catatan: Sistem ini merupakan prototype simulasi tugas Rekayasa Perangkat Lunak.</em></p>
                 </div>
 
                 <!-- Kolom 2: Jam Kerja & Layanan -->

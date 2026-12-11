@@ -78,7 +78,12 @@ if (isset($_GET['tanggal']) && is_string($_GET['tanggal'])) {
     }
 }
 
-$ada_filter     = ($filter_status !== '' || $filter_tanggal !== '');
+$filter_cari = '';
+if (isset($_GET['cari']) && is_string($_GET['cari'])) {
+    $filter_cari = mb_substr(trim($_GET['cari']), 0, 100, 'UTF-8');
+}
+
+$ada_filter     = ($filter_status !== '' || $filter_tanggal !== '' || $filter_cari !== '');
 $daftar_pesanan = [];
 $galat_data     = '';
 
@@ -86,6 +91,7 @@ try {
     $daftar_pesanan = ambil_daftar_pesanan($pdo, [
         'status'  => $filter_status,
         'tanggal' => $filter_tanggal,
+        'cari'    => $filter_cari,
     ]);
 } catch (Throwable $e) {
     $galat_data = 'Gagal memuat daftar pesanan. Silakan coba beberapa saat lagi.';
@@ -309,6 +315,16 @@ require_once __DIR__ . '/../includes/header_admin.php';
                            id="filter-tanggal"
                            name="tanggal"
                            value="<?= htmlspecialchars($filter_tanggal, ENT_QUOTES, 'UTF-8') ?>">
+                </div>
+
+                <div class="kolom-filter">
+                    <label for="filter-cari">Cari Nomor / Nama</label>
+                    <input type="search"
+                           id="filter-cari"
+                           name="cari"
+                           placeholder="Nomor pesanan atau nama..."
+                           maxlength="100"
+                           value="<?= htmlspecialchars($filter_cari, ENT_QUOTES, 'UTF-8') ?>">
                 </div>
 
                 <div class="aksi-filter">

@@ -1,0 +1,9 @@
+Percobaan gagal #1 => Nomor Pesanan Format: BKT-YYYYMMDD-XXXX 4 Digit Terakhir Nomor HP Tepat 4 angka terakhir Cek Status Pesanan Pesanan tidak ditemukan.
+Percobaan gagal #2 => Nomor Pesanan Format: BKT-YYYYMMDD-XXXX 4 Digit Terakhir Nomor HP Tepat 4 angka terakhir Cek Status Pesanan Pesanan tidak ditemukan.
+Percobaan gagal #3 => Nomor Pesanan Format: BKT-YYYYMMDD-XXXX 4 Digit Terakhir Nomor HP Tepat 4 angka terakhir Cek Status Pesanan Pesanan tidak ditemukan.
+Percobaan gagal #4 => Nomor Pesanan Format: BKT-YYYYMMDD-XXXX 4 Digit Terakhir Nomor HP Tepat 4 angka terakhir Cek Status Pesanan Pesanan tidak ditemukan.
+Percobaan gagal #5 => Nomor Pesanan Format: BKT-YYYYMMDD-XXXX 4 Digit Terakhir Nomor HP Tepat 4 angka terakhir Cek Status Pesanan Pesanan tidak ditemukan.
+Percobaan gagal #6 => Nomor Pesanan Format: BKT-YYYYMMDD-XXXX 4 Digit Terakhir Nomor HP Tepat 4 angka terakhir Cek Status Pesanan Terlalu banyak percobaan yang gagal.
+Terkunci pada sesi yang sama: YA
+Sesi baru (simulasi Incognito) tetap bisa cek (hitungan reset per sesi): YA
+

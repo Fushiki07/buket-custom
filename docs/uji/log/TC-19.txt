@@ -1,0 +1,8 @@
+Tanggal uji kuota: 2026-12-20 (kuota_harian=5)
+  Pesanan ke-1 => BERHASIL (BKT-20261220-2808)
+  Pesanan ke-2 => BERHASIL (BKT-20261220-6782)
+  Pesanan ke-3 => BERHASIL (BKT-20261220-5209)
+  Pesanan ke-4 => BERHASIL (BKT-20261220-7912)
+  Pesanan ke-5 => BERHASIL (BKT-20261220-2618)
+Pesanan ke-6 ditolak=YA, saran=2026-12-21 muncul=YA, pesan di tanggal saran=BERHASIL
+

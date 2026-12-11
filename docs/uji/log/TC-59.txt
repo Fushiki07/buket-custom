@@ -1,0 +1,36 @@
+﻿Total file PHP diperiksa: 34
+admin\detail_pesanan.php => No syntax errors detected in C:\laragon\www\buket-custom\admin\detail_pesanan.php
+admin\index.php => No syntax errors detected in C:\laragon\www\buket-custom\admin\index.php
+admin\login.php => No syntax errors detected in C:\laragon\www\buket-custom\admin\login.php
+admin\logout.php => No syntax errors detected in C:\laragon\www\buket-custom\admin\logout.php
+admin\pesanan.php => No syntax errors detected in C:\laragon\www\buket-custom\admin\pesanan.php
+config\config.example.php => No syntax errors detected in C:\laragon\www\buket-custom\config\config.example.php
+config\config.php => No syntax errors detected in C:\laragon\www\buket-custom\config\config.php
+config\koneksi.php => No syntax errors detected in C:\laragon\www\buket-custom\config\koneksi.php
+config\toko.php => No syntax errors detected in C:\laragon\www\buket-custom\config\toko.php
+database\buat_admin.php => No syntax errors detected in C:\laragon\www\buket-custom\database\buat_admin.php
+database\uji_admin_pesanan.php => No syntax errors detected in C:\laragon\www\buket-custom\database\uji_admin_pesanan.php
+database\uji_harga.php => No syntax errors detected in C:\laragon\www\buket-custom\database\uji_harga.php
+database\uji_kuota.php => No syntax errors detected in C:\laragon\www\buket-custom\database\uji_kuota.php
+database\uji_pesanan.php => No syntax errors detected in C:\laragon\www\buket-custom\database\uji_pesanan.php
+database\uji_status.php => No syntax errors detected in C:\laragon\www\buket-custom\database\uji_status.php
+includes\auth_admin.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\auth_admin.php
+includes\footer_admin.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\footer_admin.php
+includes\footer_publik.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\footer_publik.php
+includes\fungsi_admin_pesanan.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\fungsi_admin_pesanan.php
+includes\fungsi_harga.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\fungsi_harga.php
+includes\fungsi_kuota.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\fungsi_kuota.php
+includes\fungsi_pesanan.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\fungsi_pesanan.php
+includes\fungsi_status.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\fungsi_status.php
+includes\header_admin.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\header_admin.php
+includes\header_publik.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\header_publik.php
+includes\varian\header_a.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\varian\header_a.php
+includes\varian\header_b.php => No syntax errors detected in C:\laragon\www\buket-custom\includes\varian\header_b.php
+public\beranda-b.php => No syntax errors detected in C:\laragon\www\buket-custom\public\beranda-b.php
+public\cara_pesan.php => No syntax errors detected in C:\laragon\www\buket-custom\public\cara_pesan.php
+public\cek_status.php => No syntax errors detected in C:\laragon\www\buket-custom\public\cek_status.php
+public\index.php => No syntax errors detected in C:\laragon\www\buket-custom\public\index.php
+public\katalog.php => No syntax errors detected in C:\laragon\www\buket-custom\public\katalog.php
+public\pesan.php => No syntax errors detected in C:\laragon\www\buket-custom\public\pesan.php
+public\tes_kerangka.php => No syntax errors detected in C:\laragon\www\buket-custom\public\tes_kerangka.php
+Total error sintaks: 0

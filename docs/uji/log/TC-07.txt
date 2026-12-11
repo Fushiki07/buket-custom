@@ -1,0 +1,2 @@
+HTTP 200 -> http://buket-custom.test/public/pesan.php?berhasil=1
+DB: {"id_pesanan":356,"nomor_pesanan":"BKT-20261211-7786","id_produk":1,"nama_pemesan":"UJI-AGEN TC07","no_hp":"080011100007","nama_penerima":"Penerima TC07","metode":"ambil","alamat":null,"tanggal_pengerjaan":"2026-12-11","nominal_uang":"0","kartu_ucapan":null,"catatan":null,"biaya_kemasan":"10000","total_harga":"280000","jumlah_dp":"140000","batas_bayar":"2026-12-07 23:29:34","status":"menunggu_pembayaran","dp_terverifikasi":0,"dibuat_pada":"2026-12-06 23:29:34","diperbarui_pada":"2026-12-06 23:29:34"}

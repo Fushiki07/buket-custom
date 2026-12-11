@@ -1,0 +1,5 @@
+Kosongkan nama_pemesan => ditolak=YA, isianLainAda=YA
+Kosongkan no_hp => ditolak=YA, isianLainAda=YA
+Kosongkan nama_penerima => ditolak=YA, isianLainAda=YA
+Kosongkan tanggal_pengerjaan => ditolak=YA, isianLainAda=YA
+

@@ -1,0 +1,3 @@
+Set-Cookie sebelum: PHPSESSID=o7usdi0a5qblq6pbuom750cc96; path=/; HttpOnly; SameSite=Strict
+Set-Cookie sesudah: PHPSESSID=jn0anbfla7d8eduj9fv5ud2hqi; path=/; HttpOnly; SameSite=Strict
+PHPSESSID berubah=YA, HttpOnly=YA, SameSite=YA

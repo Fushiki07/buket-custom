@@ -1,0 +1,2 @@
+Dengan persen_dp=30, batas_bayar_jam=12 => total=210000, dp=63000, selisih_jam=12
+Pengaturan dikembalikan: {"batas_bayar_jam":"24","persen_dp":"50"}

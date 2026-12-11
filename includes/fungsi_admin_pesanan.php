@@ -258,6 +258,14 @@ function ambil_daftar_pesanan(PDO $pdo, array $filter = []): array
         }
     }
 
+    $cari = trim((string) ($filter['cari'] ?? ''));
+    if ($cari !== '') {
+        $pola     = '%' . $cari . '%';
+        $syarat[] = '(p.nomor_pesanan LIKE ? OR p.nama_pemesan LIKE ?)';
+        $param[]  = $pola;
+        $param[]  = $pola;
+    }
+
     $sql = 'SELECT p.id_pesanan, p.nomor_pesanan, p.nama_pemesan, p.no_hp,
                    p.nama_penerima, p.metode, p.tanggal_pengerjaan,
                    p.total_harga, p.jumlah_dp, p.batas_bayar,
