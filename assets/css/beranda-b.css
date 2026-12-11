@@ -118,6 +118,16 @@
     justify-content: center;
     padding: 20px;
     text-align: center;
+    overflow: hidden;
+}
+
+.logo-hero-b {
+    width: 100%;
+    height: 100%;
+    max-width: 210px;
+    max-height: 210px;
+    object-fit: contain;
+    border-radius: 16px;
 }
 
 @media (min-width: 640px) {
@@ -287,14 +297,26 @@
 /* Bingkai Gambar Bersudut Lengkung */
 .bingkai-produk-b {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
     background: linear-gradient(135deg, #FFF4EC 0%, #FEE5ED 50%, #E8EEF5 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 12px;
+    padding: 0;
+    overflow: hidden;
     border-bottom: 1px solid rgba(169, 183, 198, 0.2);
+}
+
+.bingkai-produk-b img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0 !important;
+    display: block;
 }
 
 .kartu-produk-b-isi {

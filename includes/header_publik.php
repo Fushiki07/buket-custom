@@ -26,6 +26,15 @@ $konfig_toko = require __DIR__ . '/../config/toko.php';
 $nama_toko = $konfig_toko['nama_toko'] ?? 'Buket Impian';
 $teks_pengumuman = $konfig_toko['teks_pengumuman'] ?? 'Pemesanan buket custom minimal H-3.';
 $judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - ' . $nama_toko : $nama_toko;
+
+// Deteksi keberadaan berkas logo toko (mendukung format .png, .jpg, .jpeg, .webp)
+$url_logo = null;
+foreach (['logo.png', 'logo.jpg', 'logo.jpeg', 'logo.webp'] as $berkas_logo) {
+    if (file_exists(__DIR__ . '/../assets/img/' . $berkas_logo)) {
+        $url_logo = $akar . 'assets/img/' . $berkas_logo;
+        break;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -38,9 +47,15 @@ $judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - ' . $nama_toko : $n
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<?php if (!empty($css_tambahan) && is_array($css_tambahan)): ?>
+        <?php foreach ($css_tambahan as $berkas_css): ?>
+            <?php $versi_css = @filemtime(__DIR__ . '/../' . $berkas_css) ?: time(); ?>
+            <link rel="stylesheet" href="<?= htmlspecialchars($akar . $berkas_css, ENT_QUOTES, 'UTF-8') ?>?v=<?= $versi_css ?>">
+        <?php endforeach; ?>
+    <?php endif; ?>
     
     <!-- Gaya Utama Proyek (Palet Warna & Tata Letak) -->
-    <link rel="stylesheet" href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>assets/css/tema.css?v=3">
+    <link rel="stylesheet" href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>assets/css/tema.css?v=4">
     <?php if (!empty($css_tambahan) && is_array($css_tambahan)): ?>
         <?php foreach ($css_tambahan as $berkas_css): ?>
             <link rel="stylesheet" href="<?= htmlspecialchars($akar . $berkas_css, ENT_QUOTES, 'UTF-8') ?>">
@@ -61,6 +76,9 @@ $judul_tampil = isset($judul_halaman) ? $judul_halaman . ' - ' . $nama_toko : $n
         <div class="wadah header-publik-bar">
             <!-- Logo / Nama Toko -->
             <a href="<?= htmlspecialchars($akar, ENT_QUOTES, 'UTF-8') ?>public/index.php" class="logo-area">
+                <?php if (!empty($url_logo)): ?>
+                    <img src="<?= htmlspecialchars($url_logo, ENT_QUOTES, 'UTF-8') ?>" alt="" class="logo-navbar-img" width="36" height="36">
+                <?php endif; ?>
                 <span class="logo-teks"><?= htmlspecialchars($nama_toko, ENT_QUOTES, 'UTF-8') ?></span>
             </a>
 

@@ -1,8 +1,7 @@
 <?php
 /**
  * Halaman Utama Beranda (public/index.php)
- * Isi identik dengan beranda-b.php (Desain B: Hangat, Ekspresif & Minimalis).
- * beranda-a.php dan beranda-b.php tetap tidak diubah sebagai arsip pembanding.
+ * Terhubung ke basis data tabel `produk` menggunakan PDO.
  */
 
 $akar = '../';
@@ -11,40 +10,21 @@ $menu_aktif = 'beranda';
 $css_tambahan = ['assets/css/beranda-b.css'];
 
 require_once __DIR__ . '/../includes/header_publik.php';
+require_once __DIR__ . '/../config/koneksi.php';
 
-// Data produk contoh statis (hanya simulasi tampilan, belum menyambung basis data KF-01)
-$produk_contoh_b = [
-    [
-        'nama'     => 'Sweet Peony Romance',
-        'kategori' => 'Buket Bunga',
-        'harga'    => 'Mulai Rp 165.000 (contoh)',
-    ],
-    [
-        'nama'     => 'Golden Bloom Money',
-        'kategori' => 'Buket Uang',
-        'harga'    => 'Mulai Rp 210.000 (contoh)',
-    ],
-    [
-        'nama'     => 'Rustic Sunflower Dream',
-        'kategori' => 'Buket Bunga',
-        'harga'    => 'Mulai Rp 185.000 (contoh)',
-    ],
-    [
-        'nama'     => 'Pastel Hydrangea Pure',
-        'kategori' => 'Buket Bunga',
-        'harga'    => 'Mulai Rp 195.000 (contoh)',
-    ],
-    [
-        'nama'     => 'Emerald Velvet Cash',
-        'kategori' => 'Buket Uang',
-        'harga'    => 'Mulai Rp 260.000 (contoh)',
-    ],
-    [
-        'nama'     => 'Special Custom Anniversary',
-        'kategori' => 'Buket Kustom',
-        'harga'    => 'Mulai Rp 230.000 (contoh)',
-    ],
-];
+$daftar_produk = [];
+try {
+    $stmt = $pdo->query("
+        SELECT id_produk, nama, jenis, harga_dasar, gambar
+        FROM produk
+        WHERE aktif = 1
+        ORDER BY id_produk DESC
+        LIMIT 6
+    ");
+    $daftar_produk = $stmt->fetchAll();
+} catch (PDOException $e) {
+    $daftar_produk = [];
+}
 ?>
 
 <main>
@@ -53,7 +33,7 @@ $produk_contoh_b = [
         <div class="wadah hero-b-wadah">
             <div class="hero-b-teks">
                 <span class="label-editorial" style="color: #7b8e5c; margin-bottom: 8px;">
-                    Handmade with Love &bull; Tanpa Akun
+                    Handmade with Love
                 </span>
                 <h1 class="hero-b-judul">
                     <span class="warna-rosewood">Kreasi Buket</span><br>
@@ -73,16 +53,20 @@ $produk_contoh_b = [
             <!-- Bingkai Lengkung Kubah (Arch Frame - Pola Referensi-1) -->
             <div class="hero-b-visual">
                 <div class="bingkai-lengkung-b">
-                    <svg class="ikon-botani-b" viewBox="0 0 24 24" fill="none" stroke="#B46A72" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 21a9 9 0 0 0 9-9c0-4.97-4.03-9-9-9s-9 4.03-9 9a9 9 0 0 0 9 9z"></path>
-                        <path d="M12 3v18"></path>
-                        <path d="M12 8a4 4 0 0 1 4 4"></path>
-                        <path d="M12 14a4 4 0 0 1-4 4"></path>
-                    </svg>
-                    <span class="bingkai-lengkung-teks">
-                        Sentuhan Estetik<br>
-                        <small style="font-weight: normal; color: #667482;">Foto produk menyusul</small>
-                    </span>
+                    <?php if (!empty($url_logo)): ?>
+                        <img src="<?= htmlspecialchars($url_logo, ENT_QUOTES, 'UTF-8') ?>" alt="Logo <?= htmlspecialchars($nama_toko, ENT_QUOTES, 'UTF-8') ?>" class="logo-hero-b">
+                    <?php else: ?>
+                        <svg class="ikon-botani-b" viewBox="0 0 24 24" fill="none" stroke="#B46A72" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21a9 9 0 0 0 9-9c0-4.97-4.03-9-9-9s-9 4.03-9 9a9 9 0 0 0 9 9z"></path>
+                            <path d="M12 3v18"></path>
+                            <path d="M12 8a4 4 0 0 1 4 4"></path>
+                            <path d="M12 14a4 4 0 0 1-4 4"></path>
+                        </svg>
+                        <span class="bingkai-lengkung-teks">
+                            Sentuhan Estetik<br>
+                            <small style="font-weight: normal; color: #667482;">Foto produk menyusul</small>
+                        </span>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -103,13 +87,12 @@ $produk_contoh_b = [
 
             <div class="wadah-kategori-bulat">
                 <!-- Kategori 1: Buket Bunga -->
-                <!-- TODO: KF-01 Filter Kategori Bunga -->
                 <a href="katalog.php?jenis=bunga" class="item-kategori-bulat">
                     <div class="lingkaran-ikon-b">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="3"></circle>
                             <path d="M12 2a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4z"></path>
-                            <path d="M12 14a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4 4z"></path>
+                            <path d="M12 14a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4z"></path>
                             <path d="M2 12a4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4 4 4 0 0 0-4 4z"></path>
                             <path d="M14 12a4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4 4 4 0 0 0-4 4z"></path>
                         </svg>
@@ -118,7 +101,6 @@ $produk_contoh_b = [
                 </a>
 
                 <!-- Kategori 2: Buket Uang -->
-                <!-- TODO: KF-01 Filter Kategori Uang -->
                 <a href="katalog.php?jenis=uang" class="item-kategori-bulat">
                     <div class="lingkaran-ikon-b">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -131,7 +113,6 @@ $produk_contoh_b = [
                 </a>
 
                 <!-- Kategori 3: Buket Custom -->
-                <!-- TODO: KF-01 Filter Kategori Custom -->
                 <a href="pesan.php" class="item-kategori-bulat">
                     <div class="lingkaran-ikon-b">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -152,69 +133,62 @@ $produk_contoh_b = [
                 <p class="subjudul-seksi-b">Inspirasi model buket terfavorit yang siap dikustomisasi</p>
             </div>
 
-            <!-- Grid 3 Kolom Desktop / 2 Kolom Mobile -->
-            <div class="grid-produk-b">
-                <?php foreach ($produk_contoh_b as $produk): ?>
-                    <?php
-                        $folder_gambar_index = 'assets/img/produk/';
-                        $nama_p = (string) ($produk['nama'] ?? '');
-                        $url_gambar_index = null;
-                        if ($nama_p !== '') {
-                            $pola_a = trim($nama_p);
-                            $pola_b = strtolower(trim(preg_replace('/[^A-Za-z0-9]+/', '-', $nama_p), '-'));
-                            $kandidat_pola = array_unique([$pola_a, $pola_b]);
-                            $ekstensi = ['.jpg', '.jpeg', '.png', '.webp'];
-                            foreach ($kandidat_pola as $pola) {
-                                if ($pola === '') continue;
-                                foreach ($ekstensi as $ext) {
-                                    $nama_cand = basename($pola . $ext);
-                                    if (preg_match('/^[A-Za-z0-9._ -]+$/', $nama_cand)) {
-                                        if (is_file(__DIR__ . '/../' . $folder_gambar_index . $nama_cand)) {
-                                            $url_gambar_index = $akar . $folder_gambar_index . $nama_cand;
-                                            break 2;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    ?>
-                    <article class="kartu-produk-b">
-                        <!-- Bingkai Gambar Bersudut Lengkung Halus -->
-                        <div class="bingkai-produk-b">
-                            <?php if ($url_gambar_index !== null): ?>
-                                <img src="<?= htmlspecialchars($url_gambar_index, ENT_QUOTES, 'UTF-8') ?>"
-                                     alt="<?= htmlspecialchars($nama_p, ENT_QUOTES, 'UTF-8') ?>"
-                                     loading="lazy"
-                                     style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-kartu, 12px);">
-                            <?php else: ?>
-                                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#B46A72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.75; margin-bottom: 6px;">
-                                    <path d="M12 2a5 5 0 0 1 5 5c0 3-5 9-5 9s-5-6-5-9a5 5 0 0 1 5-5z"></path>
-                                    <circle cx="12" cy="7" r="1.8"></circle>
-                                    <path d="M12 16v6"></path>
-                                    <path d="M9 19c1.5.5 4.5.5 6 0"></path>
-                                </svg>
-                                <span style="font-size: 0.74rem; color: #6e7a87; font-weight: 500;">Foto produk menyusul</span>
-                            <?php endif; ?>
-                        </div>
+            <?php if (empty($daftar_produk)): ?>
+                <p style="text-align: center; color: #6e7a87; padding: 24px 0;">
+                    Belum ada produk aktif yang tersedia saat ini.
+                </p>
+            <?php else: ?>
+                <!-- Grid 3 Kolom Desktop / 2 Kolom Mobile -->
+                <div class="grid-produk-b">
+                    <?php foreach ($daftar_produk as $produk): ?>
+                        <?php
+                            $folder_gambar_index = 'assets/img/produk/';
+                            $nama_p = (string) ($produk['nama'] ?? '');
+                            $nama_file = basename((string) ($produk['gambar'] ?? ''));
+                            $url_gambar_index = null;
 
-                        <!-- Keterangan Produk -->
-                        <div class="kartu-produk-b-isi">
-                            <h3 class="produk-b-nama"><?= htmlspecialchars($produk['nama'], ENT_QUOTES, 'UTF-8') ?></h3>
-                            <p class="produk-b-harga"><?= htmlspecialchars($produk['harga'], ENT_QUOTES, 'UTF-8') ?></p>
-                            <div class="produk-b-aksi">
-                                <!-- TODO: KF-02 Pesan / Kustomisasi Produk -->
-                                <a href="pesan.php" class="tombol tombol-garis" style="width: 100%; padding: 8px 12px; font-size: 0.84rem;">
-                                    Kustomisasi Model Ini
-                                </a>
+                            if ($nama_file !== '' && is_file(__DIR__ . '/../' . $folder_gambar_index . $nama_file)) {
+                                $url_gambar_index = $akar . $folder_gambar_index . $nama_file;
+                            }
+
+                            $harga_teks = 'Mulai Rp ' . number_format((float) ($produk['harga_dasar'] ?? 0), 0, ',', '.');
+                        ?>
+                        <article class="kartu-produk-b">
+                            <!-- Bingkai Gambar Bersudut Lengkung Halus -->
+                            <div class="bingkai-produk-b">
+                                <?php if ($url_gambar_index !== null): ?>
+                                    <img src="<?= htmlspecialchars($url_gambar_index, ENT_QUOTES, 'UTF-8') ?>"
+                                         alt="<?= htmlspecialchars($nama_p, ENT_QUOTES, 'UTF-8') ?>"
+                                         loading="lazy"
+                                         style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-kartu, 12px);">
+                                <?php else: ?>
+                                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#B46A72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.75; margin-bottom: 6px;">
+                                        <path d="M12 2a5 5 0 0 1 5 5c0 3-5 9-5 9s-5-6-5-9a5 5 0 0 1 5-5z"></path>
+                                        <circle cx="12" cy="7" r="1.8"></circle>
+                                        <path d="M12 16v6"></path>
+                                        <path d="M9 19c1.5.5 4.5.5 6 0"></path>
+                                    </svg>
+                                    <span style="font-size: 0.74rem; color: #6e7a87; font-weight: 500;">Foto produk menyusul</span>
+                                <?php endif; ?>
                             </div>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
+
+                            <!-- Keterangan Produk -->
+                            <div class="kartu-produk-b-isi">
+                                <h3 class="produk-b-nama"><?= htmlspecialchars($nama_p, ENT_QUOTES, 'UTF-8') ?></h3>
+                                <p class="produk-b-harga"><?= htmlspecialchars($harga_teks, ENT_QUOTES, 'UTF-8') ?></p>
+                                <div class="produk-b-aksi">
+                                    <a href="pesan.php?id=<?= (int) $produk['id_produk'] ?>" class="tombol tombol-garis" style="width: 100%; padding: 8px 12px; font-size: 0.84rem;">
+                                        Kustomisasi Model Ini
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
 
             <!-- Tombol Lihat Semua Katalog -->
             <div class="seksi-katalog-b-aksi">
-                <!-- TODO: KF-01 Katalog Lengkap -->
                 <a href="katalog.php" class="tombol tombol-sekunder">
                     Lihat Semua Produk Katalog &rarr;
                 </a>

@@ -199,10 +199,23 @@ a {
 }
 
 .logo-area {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    gap: 10px;
     text-decoration: none;
     min-width: 0;
+    flex-shrink: 0;
+}
+
+.logo-navbar-img {
+    width: 36px;
+    height: 36px;
+    max-width: 36px;
+    max-height: 36px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: block;
 }
 
 .logo-teks {
@@ -238,6 +251,7 @@ a {
     color: var(--warna-teks);
     border-radius: var(--radius-tombol);
     transition: background-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
 }
 
 .nav-link:hover {
